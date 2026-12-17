@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "Research Bridge/"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 FOLDERS = ("Excalidraw", "收件箱", "论文笔记", "调研报告", "闲谈杂记/日常笔记")
 PLUGINS = json.loads((ROOT / "plugins.lock.json").read_bytes())
 

@@ -1,6 +1,6 @@
 # Third-party notices · 第三方声明
 
-Research Bridge 1.0.0 ships a collection of separate works. Each retains its own terms. The links below give free access to the corresponding source for each distributed version, including build scripts. Keep this document, the licenses directory and embedded notices with the vault.
+Research Bridge 1.0.1 ships a collection of separate works. Each retains its own terms. The links below give free access to the corresponding source for each distributed version, including build scripts. Keep this document, the licenses directory and embedded notices with the vault.
 
 各组件独立授权。下表提供对应版本的源码与许可证。再分发时请保留本文件、licenses 目录与组件内的版权声明。
 

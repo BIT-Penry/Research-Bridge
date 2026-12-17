@@ -1,18 +1,18 @@
 # Research Bridge
 
-[简体中文](README.zh-CN.md) · **[Download 1.0.0 for Obsidian Desktop](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.0.0/Research-Bridge-1.0.0.zip)** · [Release notes and checksums](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.0.0)
+[简体中文](README.zh-CN.md) · **[Download 1.0.1 for Obsidian Desktop](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.0.1/Research-Bridge-1.0.1.zip)** · [Release notes and checksums](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.0.1)
 
 Research Bridge is an Obsidian vault for reading papers, planning experiments and tracking the next thing to test. Start with a paper link, keep notes beside the PDF and follow a task back to the note where you wrote it.
 
 The dashboard and note templates are in Chinese. This guide explains the controls in English.
 
-![Research dashboard with a robotic gripper, note counts, research collections and an activity heatmap](docs/images/workspace.png)
+![Research dashboard with a monochrome F.02 humanoid robot banner, note counts, research collections and an activity heatmap](docs/images/workspace.png)
 
-*Browser preview with sample notes and simulated Obsidian APIs. The gripper illustration was generated with OpenAI image generation.*
+*Browser preview with sample notes and simulated Obsidian APIs. The banner extends a photograph of the Figure 02 humanoid robot using OpenAI image generation.*
 
 ## Open the vault
 
-1. Install [Obsidian Desktop](https://obsidian.md/download) 1.15.0 or later. Download **Research-Bridge-1.0.0.zip** above. GitHub's automatic source archives omit the plugin binaries.
+1. Install [Obsidian Desktop](https://obsidian.md/download) 1.15.0 or later. Download **Research-Bridge-1.0.1.zip** above. GitHub's automatic source archives omit the plugin binaries.
 2. Extract the ZIP to a new location. In Obsidian choose **Open folder as vault** and select the **Research Bridge** folder containing `科研工作台.md`, `附件` and the hidden `.obsidian` directory.
 3. Review the [dashboard script](template/科研工作台.md) and [20 bundled plugins](THIRD-PARTY.md). Enable community plugins only if you trust them. Open **科研工作台** in Reading view. If you see code, check that Dataview is enabled and **Enable JavaScript Queries** is on.
 
