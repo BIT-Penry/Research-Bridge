@@ -1,0 +1,12 @@
+{
+  "blue-topaz-theme@@color-scheme-options": "color-scheme-options-topaz-nord",
+  "blue-topaz-theme@@font-family-change-to-default": true,
+  "blue-topaz-theme@@file-line-width": 48,
+  "blue-topaz-theme@@background-settings-workplace-background-image": false,
+  "blue-topaz-theme@@background-image-settings-switch": false,
+  "blue-topaz-theme@@background-notebook-liked-switch": false,
+  "blue-topaz-theme@@enable-icon-anima": false,
+  "blue-topaz-theme@@h2-toggle-underline": true,
+  "blue-topaz-theme@@tab-head-style": "safari-tab-style",
+  "blue-topaz-theme@@font-text-theme": "\"Songti SC\", \"宋体-简\", serif"
+}

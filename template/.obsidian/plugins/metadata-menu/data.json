@@ -1,0 +1,71 @@
+{
+  "presetFields": [
+    {
+      "name": "写作状态",
+      "id": "research-status-1",
+      "path": "",
+      "type": "Select",
+      "options": {
+        "sourceType": "ValuesList",
+        "valuesList": {
+          "0": "草稿",
+          "1": "完善中",
+          "2": "已整理"
+        }
+      }
+    },
+    {
+      "name": "阅读状态",
+      "id": "research-status-2",
+      "path": "",
+      "type": "Select",
+      "options": {
+        "sourceType": "ValuesList",
+        "valuesList": {
+          "0": "待读",
+          "1": "阅读中",
+          "2": "已读"
+        }
+      }
+    },
+    {
+      "name": "实验状态",
+      "id": "research-status-3",
+      "path": "",
+      "type": "Select",
+      "options": {
+        "sourceType": "ValuesList",
+        "valuesList": {
+          "0": "计划中",
+          "1": "进行中",
+          "2": "已完成",
+          "3": "已终止"
+        }
+      }
+    },
+    {
+      "name": "阅读深度",
+      "id": "research-reading-depth",
+      "path": "",
+      "type": "Select",
+      "options": {
+        "sourceType": "ValuesList",
+        "valuesList": {
+          "0": "粗读",
+          "1": "精读"
+        }
+      }
+    }
+  ],
+  "settingsVersion": "5.0",
+  "enableProperties": true,
+  "frontmatterOnly": true,
+  "fileIndexingExcludedFolders": [
+    "附件/",
+    "copilot/",
+    "Excalidraw/"
+  ],
+  "showIndexingStatusInStatusBar": false,
+  "chooseFileClassAtFileCreation": false,
+  "autoInsertFieldsAtFileClassInsertion": false
+}

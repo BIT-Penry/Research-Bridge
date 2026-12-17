@@ -1,0 +1,43 @@
+/* Songti research prose; dashboard composition is kept separate. */
+body { --file-line-width:48rem; --line-height-normal:1.85; --font-text-theme:"Songti SC","宋体-简","SimSun",serif; }
+.markdown-rendered { line-height:1.85; }
+.markdown-rendered h1 { font-size:1.85em; }
+.markdown-rendered h2 { margin-top:1.7em; }
+.markdown-rendered .math-block { overflow-x:auto; padding-block:.85em; }
+.markdown-rendered img { border-radius:5px; }
+/* 论文主图常含透明底与黑色标注，正文和封面均使用白色画布。 */
+body img[src*="main-figure"],
+body .image-embed[src*="main-figure"] img {
+  background: #fff !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+.markdown-rendered table { font-size:.94em; }
+.markdown-rendered:not(.research-haven) :is(p,li) { overflow-wrap:break-word; }
+.markdown-rendered:not(.research-haven) :is(h1,h2,h3) { text-wrap:balance; }
+.markdown-rendered:not(.research-haven) .callout { border-radius:8px; border:1px solid rgba(var(--callout-color),.28); box-shadow:none; padding:14px 18px; }
+.markdown-rendered:not(.research-haven) .callout-title { font-size:1em; gap:10px; }
+.markdown-rendered:not(.research-haven) .callout-content>:last-child { margin-bottom:0; }
+.callout[data-callout="definition"] { --callout-icon:lucide-book-open; }
+body.theme-dark .callout[data-callout="definition"] { --callout-color:145,206,213; }
+body.theme-light .callout[data-callout="definition"] { --callout-color:36, 115, 128; }
+.callout[data-callout="derivation"] { --callout-icon:lucide-sigma; }
+body.theme-dark .callout[data-callout="derivation"] { --callout-color:194,175,227; }
+body.theme-light .callout[data-callout="derivation"] { --callout-color:111, 78, 154; }
+.callout[data-callout="result"] { --callout-icon:lucide-check-circle; }
+body.theme-dark .callout[data-callout="result"] { --callout-color:168,201,174; }
+body.theme-light .callout[data-callout="result"] { --callout-color:49, 122, 83; }
+.callout[data-callout="experiment"] { --callout-icon:lucide-flask-conical; }
+body.theme-dark .callout[data-callout="experiment"] { --callout-color:166,193,229; }
+body.theme-light .callout[data-callout="experiment"] { --callout-color:50, 102, 156; }
+/* Opt in per note using nested callouts inside > [!multi-column]. */
+.markdown-rendered .callout[data-callout="multi-column"] { padding:0; border:0; background:transparent; }
+.callout[data-callout="multi-column"]>.callout-title { display:none; }
+.callout[data-callout="multi-column"]>.callout-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; }
+.callout[data-callout="multi-column"]>.callout-content>.callout { margin:0; min-width:0; }
+.markdown-rendered:not(.research-haven) pre { padding:16px 20px; line-height:1.65; border-radius:6px; }
+.markdown-rendered:not(.research-haven) :is(td,th) { padding:9px 12px; }
+@media(max-width:700px) { body { --file-margins:20px; } }
+.markdown-rendered:not(.research-haven) :is(td,th) { border-color:var(--background-modifier-border); }
+.markdown-rendered:not(.research-haven) th { background:var(--table-thead-background-color); }
+.markdown-rendered:not(.research-haven) hr { border:0; border-top:1px solid var(--background-modifier-border); }

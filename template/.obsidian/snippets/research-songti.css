@@ -1,0 +1,41 @@
+/* Charter for Latin, Kaiti for Chinese, and Maple Mono for code; keep MathJax and icon glyphs intact. */
+body {
+  --research-songti: "Charter", "Kaiti SC", "楷体-简", "Songti SC", serif;
+  --font-default: var(--research-songti) !important;
+  --font-interface-override: "Charter", "Kaiti SC";
+  --font-text-override: "Charter", "Kaiti SC";
+  --font-interface-theme: var(--research-songti) !important;
+  --font-text-theme: var(--research-songti) !important;
+  --font-interface: var(--research-songti) !important;
+  --font-text: var(--research-songti) !important;
+  --font-heading: var(--research-songti) !important;
+  --font-monospace: "Maple Mono NF CN", "Menlo", monospace !important;
+}
+body .markdown-source-view.mod-cm6 .cm-scroller,
+body .markdown-preview-view,
+body .markdown-rendered,
+body .inline-title,
+body .view-header-title,
+body .workspace-tab-header-inner-title,
+body .nav-file-title-content,
+body .nav-folder-title-content,
+body .setting-item,
+body .modal-title,
+body .search-input-container input,
+body button, body input, body textarea, body select,
+body .markdown-rendered :is(h1,h2,h3,h4,h5,h6),
+body .cm-line :is(.cm-header-1,.cm-header-2,.cm-header-3,.cm-header-4,.cm-header-5,.cm-header-6) {
+  font-family: var(--research-songti) !important;
+}
+body .markdown-source-view.mod-cm6 .cm-inline-code,
+body .markdown-rendered code,
+body .markdown-rendered pre,
+body .HyperMD-codeblock { font-family: "Maple Mono NF CN", "Menlo", monospace !important; }
+
+/* Blue Topaz default-font mode overrides the editor scroller with !important. */
+body.font-family-change-to-default .markdown-source-view.mod-cm6 .cm-scroller,
+body .markdown-source-view.mod-cm6 .cm-content,
+body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock),
+body .markdown-rendered :is(p, li, blockquote, td, th) {
+  font-family: var(--research-songti) !important;
+}

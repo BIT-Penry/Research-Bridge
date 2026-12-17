@@ -1,0 +1,18 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "Blue Topaz",
+  "interfaceFontFamily": "Charter, Kaiti SC",
+  "monospaceFontFamily": "Maple Mono NF CN",
+  "textFontFamily": "Charter, Kaiti SC",
+  "translucency": true,
+  "baseFontSize": 17,
+  "accentColor": "#83cbd1",
+  "enabledCssSnippets": [
+    "research-reading",
+    "research-grid",
+    "Dashboard-Haven",
+    "research-komorebi",
+    "research-songti"
+  ],
+  "baseFontSizeAction": true
+}

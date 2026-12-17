@@ -1,0 +1,154 @@
+/* Reference-inspired dark graph paper. Loaded after research-reading. */
+body.theme-dark.theme-dark,
+body.color-scheme-options-topaz-nord.theme-dark {
+  --background-primary: #232b3b;
+  --background-primary-alt: #283142;
+  --background-secondary: #343d50;
+  --background-secondary-alt: #30394b;
+  --background-modifier-border: #465066;
+  --background-modifier-hover: #ffffff0a;
+  --text-normal: #d9deea;
+  --text-muted: #b2bdd1;
+  --text-faint: #929fb8;
+  --interactive-accent: #83cbd1;
+  --interactive-accent-hover: #a0dce0;
+  --text-accent: #8dd4db;
+  --link-color: #8dd4db;
+  --link-color-hover: #b6e7ec;
+  --link-external-color: #9cbde8;
+  --text-selection: #83cbd130;
+  --text-highlight-bg: #bfa45040;
+  --h1-color: #8ddbe0;
+  --h2-color: #e3ca86;
+  --h3-color: #93c7e0;
+  --h4-color: #c6b3d9;
+  --code-background: #1c2432;
+  --code-normal: #b6d5df;
+  --nav-item-color-active: #e1e7f0;
+  --nav-item-background-active: #83cbd11a;
+  --file-line-width: 50rem;
+  --paper-grid-fine: rgba(164, 184, 218, .032);
+  --paper-grid-major: rgba(164, 184, 218, .045);
+  --background-blockquote: #293446;
+  --accent-strong: #e2cb8d;
+  --paper-mark-ink: #f0d688;
+  --paper-code-inline: #293547;
+  --paper-code-border: #465066;
+  --tag-text: #a6d9dd;
+  --table-thead-background-color: #303c50;
+  --scrollbar-thumb-bg: rgba(166, 187, 213, .22);
+}
+
+body.theme-light.theme-light,
+body.color-scheme-options-topaz-nord.theme-light {
+  --background-primary: #f8f7f3;
+  --background-primary-alt: #f2f0e9;
+  --background-secondary: #efede6;
+  --background-secondary-alt: #e9e6de;
+  --background-modifier-border: #e1ddd3;
+  --background-modifier-hover: rgba(42, 123, 136, 0.07);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-form-field-highlighted: #ffffff;
+  --panel-border-color: #dfdbd0;
+  --background-code: #eeece4;
+  --background-blockquote: #f2efe7;
+  --embed-color: #f4f2eb;
+  --activeline-background: rgba(42, 123, 136, 0.055);
+  --text-normal: #242b35;
+  --text-muted: #5a6676;
+  --text-faint: #8491a1;
+  --text-folder-file: #2d3642;
+  --folder-title: #1f2937;
+  --accent-strong: #7d4f1d;
+  --accent-em: #2e6d5a;
+  --accent-h: 188;
+  --accent-s: 53%;
+  --accent-l: 35%;
+  --interactive-accent: #2a7b88;
+  --interactive-accent-hover: #20636e;
+  --interactive-accent-rgb: 42, 123, 136;
+  --color-accent: #2a7b88;
+  --color-accent-1: #236c78;
+  --color-accent-2: #19525c;
+  --text-accent: #236c78;
+  --text-accent-hover: #19525c;
+  --link-color: #236c78;
+  --link-color-hover: #174d56;
+  --link-external-color: #35669a;
+  --text-selection: rgba(42, 123, 136, 0.18);
+  --text-highlight-bg: rgba(235, 198, 92, 0.36);
+  --mark-highlight-strong-em: var(--text-highlight-bg);
+  --text-search-highlight-bg: rgba(42, 123, 136, 0.22);
+  --h1-color: #1c4e5c;
+  --h2-color: #8f5c23;
+  --h3-color: #2b5f87;
+  --h4-color: #674f82;
+  --h5-color: #366c5c;
+  --h6-color: #5a6676;
+  --code-background: #eeece4;
+  --code-normal: #235966;
+  --text-color-code: #235966;
+  --table-thead-background-color: #ece9e0;
+  --table-hover-raw-color: rgba(42, 123, 136, 0.05);
+  --table-hover-color: var(--table-hover-raw-color);
+  --table-hover-thead-color: #e5e1d6;
+  --tag-text: #226470;
+  --nav-item-color-active: #1a545e;
+  --nav-item-background-active: rgba(42, 123, 136, 0.12);
+  --file-line-width: 50rem;
+  --paper-grid-fine: rgba(68, 92, 114, 0.045);
+  --paper-grid-major: rgba(68, 92, 114, 0.085);
+  --scrollbar-thumb-bg: rgba(68, 92, 114, 0.19);
+  --paper-code-inline: #eceae2;
+  --paper-code-border: #ddd9cc;
+  --paper-mark-ink: #3a2d12;
+  --list-ul-disc-color: #2a7b88;
+  --list-ul-block-color: #2a7b88;
+  --list-ul-hover: #8f5c23;
+  --list-ol-number-color: #2a7b88;
+  --list-ol-block-color: #2a7b88;
+  --list-ol-hover: #8f5c23;
+  --tag1: rgba(42, 123, 136, 0.10);
+  --tag2: rgba(42, 123, 136, 0.10);
+  --tag3: rgba(42, 123, 136, 0.10);
+  --tag4: rgba(42, 123, 136, 0.10);
+  --tag5: rgba(42, 123, 136, 0.10);
+}
+
+/* Keep the dashboard's own sizing and let split panes shrink naturally. */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-preview-view).is-readable-line-width:not(.research-haven) {
+  --file-line-width: 75rem;
+}
+
+.workspace-leaf-content[data-type="markdown"] .is-readable-line-width .pb-center {
+  max-width: 100%;
+}
+
+body:is(.theme-dark,.theme-light) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.mod-cm6 .cm-scroller,.markdown-preview-view) {
+  background-color: var(--background-primary);
+  background-image:
+    linear-gradient(var(--paper-grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid-fine) 1px, transparent 1px),
+    linear-gradient(var(--paper-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid-major) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+body :is(.markdown-rendered h1, .cm-header-1) { color: var(--h1-color); }
+body :is(.markdown-rendered h2, .cm-header-2) { color: var(--h2-color); }
+body :is(.markdown-rendered h3, .cm-header-3) { color: var(--h3-color); }
+body :is(.markdown-rendered h4, .cm-header-4) { color: var(--h4-color); }
+
+body :is(.markdown-rendered strong,.cm-strong) { color: var(--accent-strong); }
+body .markdown-rendered mark { background:var(--text-highlight-bg); color:var(--paper-mark-ink); border-radius:3px; }
+body .markdown-rendered blockquote { background:var(--background-blockquote); border-left:3px solid var(--interactive-accent); border-radius:0 6px 6px 0; }
+body .markdown-rendered pre { background:var(--code-background); border:1px solid var(--paper-code-border); border-radius:8px; }
+body .markdown-rendered :not(pre) > code, body .cm-inline-code { background:var(--paper-code-inline); border-radius:4px; color:var(--code-normal); }
+body .markdown-rendered a.tag { color:var(--tag-text); background:var(--nav-item-background-active); }
+body .nav-file-title.is-active { background:var(--nav-item-background-active); color:var(--nav-item-color-active); }
+body :is(.workspace-split.mod-left-split,.workspace-split.mod-right-split) { background-color:var(--background-secondary); }
+body.theme-light :is(.workspace-tab-header-container,.workspace-ribbon) { background-color:var(--background-secondary); }
+body.theme-light .workspace-tab-header.is-active { background-color:var(--background-primary); }
+@media print {
+  body .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view,.cm-scroller),
+  body .markdown-preview-view { background-image:none !important; background-color:white !important; }
+}

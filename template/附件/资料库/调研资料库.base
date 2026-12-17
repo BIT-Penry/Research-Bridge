@@ -1,0 +1,48 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("附件")'
+    - '!file.inFolder("科研模板")'
+    - file.name != "科研工作台"
+    - (file.inFolder("调研报告") || ((!file.inFolder("知识笔记") && !file.inFolder("论文笔记") && !file.inFolder("实验记录") && !file.inFolder("调研报告") && !file.inFolder("闲谈杂记")) && note["类型"] == "调研报告"))
+formulas:
+  封面: if(note.cover, note.cover, "[[附件/图片库/世界模型-目录封面.svg]]")
+properties:
+  file.name:
+    displayName: 标题
+  file.mtime:
+    displayName: 最近更新
+  file.tags:
+    displayName: 主题标签
+views:
+  - type: table
+    name: 全部资料
+    order:
+      - file.name
+      - 阅读状态
+      - 来源
+      - 调研日期
+      - file.tags
+      - file.mtime
+  - type: table
+    name: 待读与阅读中
+    filters:
+      and:
+        - note["阅读状态"] != "已读"
+    order:
+      - file.name
+      - 阅读状态
+      - 来源
+      - 调研日期
+      - file.tags
+      - file.mtime
+  - type: cards
+    name: 封面卡片
+    order:
+      - file.name
+      - 阅读状态
+      - file.tags
+    image: formula.封面
+    imageFit: cover
+    imageAspectRatio: 2.2
+    cardSize: 260

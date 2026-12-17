@@ -1,0 +1,23 @@
+{
+  "calloutTypes": [
+    "note",
+    "definition",
+    "derivation",
+    "experiment",
+    "result",
+    "abstract",
+    "info",
+    "todo",
+    "tip",
+    "success",
+    "question",
+    "warning",
+    "failure",
+    "danger",
+    "bug",
+    "example",
+    "quote",
+    "multi-column"
+  ],
+  "skipClosingBracket": true
+}

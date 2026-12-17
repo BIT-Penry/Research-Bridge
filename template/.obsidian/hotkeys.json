@@ -1,0 +1,12 @@
+{
+  "editor:insert-callout": [],
+  "insert-callout:insert": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "C"
+    }
+  ]
+}

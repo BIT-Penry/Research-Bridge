@@ -1,0 +1,13 @@
+/dist/
+/.cache/
+.DS_Store
+__pycache__/
+*.pyc
+*.zip
+.env*
+**/.obsidian/workspace*.json
+**/.obsidian/plugins/*/main.js
+**/.obsidian/plugins/*/styles.css
+**/.obsidian/plugins/*/manifest.json
+**/.obsidian/plugins/*/data.json
+**/.trash/
