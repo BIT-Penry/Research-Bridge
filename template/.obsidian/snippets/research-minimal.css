@@ -1,0 +1,139 @@
+/* Research Bridge · Minimal. The local schedule selects the native palettes.
+   Keep the reading surfaces usable even if scheduled switching is disabled. */
+body.theme-light, body.theme-light.minimal-flexoki-light {
+  --bg1: #faf9f6;
+  --bg2: #f2f0e8;
+  --bg3: #e7ece6;
+  --ui1: #e1e0d7;
+  --ui2: #d2d5cd;
+  --tx1: #283137;
+  --tx2: #53636a;
+  --tx3: #737e81;
+  --ax1: #23676a;
+  --ax2: #194f53;
+  --ax3: #287777;
+  --hl1: rgba(36, 131, 123, .16);
+  --hl2: #f5eac2;
+  --rb-title: #20565b;
+  --rb-quote: #edf3ef;
+  --rb-dot: rgba(32, 86, 91, .16);
+  --nav-item-background-active: #dbe8e2;
+  --table-thead-background-color: #eef0ea;
+}
+body.theme-dark, body.theme-dark.minimal-nord-dark {
+  --bg1: #2e3440;
+  --bg2: #3b4252;
+  --bg3: #444e60;
+  --ui1: #495365;
+  --ui2: #58647b;
+  --tx1: #d8dee9;
+  --tx2: #b4c3da;
+  --tx3: #99aac1;
+  --ax1: #99d5e3;
+  --ax2: #c1ecf1;
+  --ax3: #88c0d0;
+  --hl1: rgba(136, 192, 208, .22);
+  --hl2: #675335;
+  --rb-title: #99d5e3;
+  --rb-quote: #373f4d;
+  --rb-dot: rgba(168, 194, 214, .17);
+  --nav-item-background-active: #4c5a70;
+  --table-thead-background-color: #3b4252;
+}
+body:is(.theme-light,.theme-dark) {
+  /* Latin first, then SimSun for Han. Share the same stack across both Markdown modes and the UI. */
+  --font-text: "Times New Roman", "SimSun", "Songti SC", "STSong", serif;
+  --font-interface: var(--font-text);
+  --font-editor: var(--font-text);
+  --font-editor-theme: var(--font-text);
+  --font-heading: var(--font-text);
+  --line-height-normal: 1.75;
+  --line-height: 1.75;
+  --text-accent: var(--ax1);
+  --text-highlight-bg: var(--hl2);
+  --text-selection: var(--hl1);
+  --nav-item-color-active: var(--rb-title);
+  --link-color: var(--ax1);
+  --link-external-color: var(--ax1);
+  --image-muted: 1;
+  --image-mix: normal;
+
+  /* Minimal constrains individual blocks. Calculate their widths at the body
+     so image, table, and editor variables inherit the same measure. */
+  --file-line-width: 75rem;
+  --line-width: var(--file-line-width);
+  --max-width: 100%;
+}
+body .workspace-leaf-content[data-type="markdown"] .is-readable-line-width {
+  --file-margins: var(--file-margins-y, 32px) var(--file-margins-x, 32px);
+}
+.workspace-leaf-content[data-type="markdown"] .is-readable-line-width .pb-center {
+  max-width: 100%;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.research-haven) {
+  --h1-color: var(--tx1);
+  --h2-color: var(--rb-title);
+  --h3-color: var(--rb-title);
+  --h4-color: var(--tx1);
+  --h5-color: var(--tx1);
+  --h6-color: var(--tx2);
+  --h1-size: 1.65em;
+  --h2-size: 1.27em;
+  --h3-size: 1.12em;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --blockquote-background-color: var(--rb-quote);
+  --blockquote-border-color: var(--ax1);
+  --blockquote-font-style: normal;
+  --bold-color: var(--tx1);
+  --code-comment: var(--tx2);
+}
+body .markdown-preview-view.markdown-rendered:not(.research-haven),
+body .markdown-source-view.mod-cm6:not(.research-haven) .cm-content {
+  line-height: var(--line-height-normal);
+}
+body .markdown-preview-view:not(.research-haven) :is(p, li, blockquote) {
+  line-height: var(--line-height-normal);
+}
+body .markdown-preview-view:not(.research-haven) blockquote {
+  border-inline-start: 3px solid var(--ax1);
+  background: var(--rb-quote);
+  border-radius: 0 5px 5px 0;
+  padding: .34em .8em;
+}
+body .markdown-rendered mark { color: var(--tx1); border-radius: 2px; }
+body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-comment:not(.cm-math, .cm-hmd-frontmatter) {
+  color: var(--tx2);
+}
+/* Only the paragraph between a Paper Bridge main figure and its source link. */
+.markdown-preview-view:not(.research-haven) .markdown-preview-sizer
+> div:has(.image-embed[src*="main-figure"]) + div:has(+ div a.external-link) > p {
+  max-width: 82ch;
+  margin-inline: auto;
+  font-size: .88em;
+  line-height: 1.55;
+  color: var(--tx2);
+}
+
+/* Haven keeps its own layout, cover ratio, typography and responsive breakpoints. */
+body .research-haven {
+  --research-songti: var(--font-text);
+  --line-width: 100%;
+  --max-width: 100%;
+  --content-line-width: 100%;
+  --content-margin-start: 0px;
+  --container-img-width: 100%;
+  --container-dataview-table-width: 100%;
+  --container-table-width: 100%;
+}
+body .research-haven .hv :is(button,input,select,textarea) { font-family: var(--research-songti); }
+@media screen {
+  body .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view,.markdown-source-view.mod-cm6 .cm-scroller) {
+    background-color: var(--bg1);
+    background-image: none;
+  }
+  body .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view.research-haven,.markdown-source-view.mod-cm6.research-haven .cm-scroller) {
+    background-image: radial-gradient(circle, var(--rb-dot) .75px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}

@@ -1,18 +1,21 @@
 {
   "theme": "obsidian",
-  "cssTheme": "Blue Topaz",
-  "interfaceFontFamily": "Charter, Kaiti SC",
+  "cssTheme": "Minimal",
+  "interfaceFontFamily": "Times New Roman, SimSun, Songti SC, STSong",
   "monospaceFontFamily": "Maple Mono NF CN",
-  "textFontFamily": "Charter, Kaiti SC",
+  "textFontFamily": "Times New Roman, SimSun, Songti SC, STSong",
   "translucency": true,
   "baseFontSize": 17,
   "accentColor": "#83cbd1",
   "enabledCssSnippets": [
     "research-reading",
-    "research-grid",
     "Dashboard-Haven",
     "research-komorebi",
-    "research-songti"
+    "research-minimal",
+    "research-typeset",
+    "research-navigation",
+    "research-pdf",
+    "research-workbench"
   ],
   "baseFontSizeAction": true
 }

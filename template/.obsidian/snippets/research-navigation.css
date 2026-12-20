@@ -1,0 +1,228 @@
+/* Research Bridge · desktop navigation. Disable this snippet to restore Minimal's chrome.
+   Only the file explorer gets masks; all arrows, badges and drag targets stay native. */
+@media screen {
+  body.theme-light:not(.is-mobile) {
+    --workspace-background-translucent: rgb(242 240 232 / 86%);
+    --rb-nav-paper: #596e98;
+    --rb-nav-note: #327470;
+    --rb-nav-lab: #497653;
+    --rb-nav-journal: #806283;
+    --rb-nav-pdf: #a0544c;
+    --rb-nav-neutral: #6a797d;
+  }
+  body.theme-dark:not(.is-mobile) {
+    --workspace-background-translucent: rgb(54 63 79 / 88%);
+    --rb-nav-paper: #abc5ed;
+    --rb-nav-note: #8bcecd;
+    --rb-nav-lab: #a3be8c;
+    --rb-nav-journal: #c7acce;
+    --rb-nav-pdf: #e39995;
+    --rb-nav-neutral: #a3b4c8;
+  }
+
+  body:is(.theme-light,.theme-dark):not(.is-mobile) {
+    --scrollbar-thumb-bg: color-mix(in srgb,var(--tx2) 23%,transparent);
+    --scrollbar-active-thumb-bg: color-mix(in srgb,var(--tx2) 43%,transparent);
+  }
+  body:is(.theme-light,.theme-dark):not(.is-mobile) :is(.mod-left-split,.mod-right-split,.workspace-ribbon) {
+    --background-secondary: var(--bg2);
+    --background-secondary-alt: var(--bg2);
+    background-color: color-mix(in srgb,var(--bg2) 82%,transparent);
+  }
+  body:is(.theme-light,.theme-dark):not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+    background-color: color-mix(in srgb,var(--bg2) 65%,transparent);
+  }
+  /* Minimal supplies bg*, tx* and ax* in the active palette. */
+  body:not(.is-mobile) :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split,
+      .workspace-ribbon, .workspace-tab-header-container, .view-header, .status-bar,
+      .workspace-sidedock-vault-profile, .floating-toc-div, [id="editingToolbarModalBar"], [id="editingToolbarPopoverBar"]) {
+    --rb-nav-hover: color-mix(in srgb, var(--ax1) 8%, transparent);
+    --rb-nav-focus: color-mix(in srgb, var(--ax1) 19%, var(--bg2));
+    --rb-nav-guide: color-mix(in srgb, var(--tx2) 20%, transparent);
+    --icon-color: var(--tx2);
+    --icon-color-hover: var(--ax1);
+    --icon-color-focused: var(--ax1);
+    --icon-color-active: var(--ax1);
+    --scrollbar-bg: transparent;
+    --scrollbar-thumb-bg: color-mix(in srgb, var(--tx2) 25%, transparent);
+    --scrollbar-active-thumb-bg: color-mix(in srgb, var(--tx2) 46%, transparent);
+    font-family: var(--font-interface);
+  }
+
+  body:not(.is-mobile) :is(.mod-left-split, .mod-right-split) .workspace-leaf-content {
+    --nav-item-size: var(--font-ui-small);
+    --nav-item-weight: 400;
+    --nav-item-weight-active: 550;
+    --nav-item-color: color-mix(in srgb, var(--tx1) 64%, var(--tx2));
+    --nav-item-color-hover: var(--tx1);
+    --nav-item-color-active: var(--rb-title, var(--ax1));
+    --nav-item-color-selected: var(--tx1);
+    --nav-item-background-hover: var(--rb-nav-hover);
+    --nav-item-background-selected: var(--rb-nav-focus);
+    --nav-item-radius: 6px;
+    --nav-collapse-icon-color: var(--tx2);
+    --nav-collapse-icon-color-collapsed: var(--tx3);
+    --nav-indentation-guide-color: var(--rb-nav-guide);
+    --nav-indentation-guide-width: 1px;
+    --nav-heading-color: var(--tx1);
+    --nav-heading-color-hover: var(--ax1);
+    --nav-heading-color-collapsed: var(--tx2);
+  }
+
+  body:not(.is-mobile) .nav-files-container {
+    --nav-item-margin-bottom: 2px;
+    --nav-item-children-padding-start: 3px;
+    --nav-item-children-margin-start: 11px;
+    --nav-tag-background: var(--rb-nav-hover);
+    --nav-tag-color: var(--tx2);
+    --nav-tag-color-active: var(--rb-title, var(--ax1));
+    --nav-tag-color-hover: var(--ax1);
+    --nav-tag-radius: 4px;
+  }
+  body:not(.is-mobile) .nav-files-container .nav-folder-title {
+    --nav-item-weight: 500;
+    --nav-item-weight-hover: 500;
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-title {
+    --rb-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 2.5h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1Z M14 3v5h5'/%3E%3C/svg%3E");
+  }
+  /* Replace Obsidian's empty baseline spacer. Never put a pseudo-element inside
+     an editable filename or draw a second glyph over a native file icon. */
+  body:not(.is-mobile) .nav-files-container .nav-file-title[data-path]:not([data-path="/"]):not(.is-being-renamed):not(:has(> .nav-file-icon, > .tree-item-inner[contenteditable="true"]))::before {
+    content: "";
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    margin-inline-end: 7px;
+    align-self: center;
+    pointer-events: none;
+    background-color: var(--rb-nav-tint, var(--rb-nav-neutral));
+    mask: var(--rb-nav-icon) center / contain no-repeat;
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-title[data-path$=".md" i] {
+    --rb-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 2.5h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1Z M14 3v5h5 M9 12h6 M9 16h4'/%3E%3C/svg%3E");
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-title[data-path$=".pdf" i] {
+    --rb-nav-tint: var(--rb-nav-pdf);
+    --rb-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 2.5h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1Z M14 3v5h5 M10 17v-7h2.5a2 2 0 1 1 0 4H10'/%3E%3C/svg%3E");
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-title:is([data-path$=".png" i], [data-path$=".jpg" i],
+      [data-path$=".jpeg" i], [data-path$=".gif" i], [data-path$=".webp" i], [data-path$=".svg" i],
+      [data-path$=".avif" i], [data-path$=".bmp" i]) {
+    --rb-nav-tint: var(--rb-nav-lab);
+    --rb-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z M3 16l5-5 5 5 3-3 5 5 M17 8a1.3 1.3 0 1 1-2.6 0A1.3 1.3 0 1 1 17 8'/%3E%3C/svg%3E");
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-title:is([data-path$=".canvas" i], [data-path$=".excalidraw.md" i]) {
+    --rb-nav-tint: var(--rb-nav-journal);
+    --rb-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 5h7v6H3Z M14 13h7v6h-7Z M10 8h4q3 0 3 3v2'/%3E%3C/svg%3E");
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-title[data-path$=".base" i] {
+    --rb-nav-tint: var(--rb-nav-paper);
+    --rb-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 4h18v16H3Z M3 9h18 M3 14h18 M9 9v11 M15 9v11'/%3E%3C/svg%3E");
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-title[data-path="科研工作台.md"] {
+    --rb-nav-tint: var(--rb-nav-note);
+    --rb-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 3h7v9H3Z M14 3h7v5h-7Z M3 16h7v5H3Z M14 12h7v9h-7Z'/%3E%3C/svg%3E");
+  }
+
+  /* Let the label shrink beside the disclosure arrow or file badge. */
+  body:not(.is-mobile) .nav-files-container .tree-item-self:not(.is-being-renamed)
+      > :is(.nav-folder-title-content, .nav-file-title-content):not([contenteditable="true"]) {
+    min-inline-size: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body:not(.is-mobile) .nav-files-container .nav-file-tag {
+    flex-shrink: 0;
+    background-color: var(--nav-tag-background);
+    padding-block: 0;
+    line-height: 1.65;
+    font-weight: 550;
+  }
+  body:not(.is-mobile) .nav-files-container .tree-item-self.is-active:not(.is-being-renamed,.is-selected,.has-active-menu,.is-being-dragged) {
+    box-shadow: inset 2px 0 var(--ax1);
+  }
+
+  /* Sidebar-only panels. Keep inline properties and embedded backlinks untouched. */
+  body:not(.is-mobile) :is(.mod-left-split,.mod-right-split) :is(.backlink-pane,.outgoing-link-pane) > .tree-item-self {
+    font-size: var(--font-ui-small);
+    letter-spacing: normal;
+    text-transform: none;
+    font-weight: 550;
+  }
+  body:not(.is-mobile) :is(.mod-left-split,.mod-right-split)
+      .workspace-leaf-content:is([data-type="file-properties"],[data-type="all-properties"]) {
+    --metadata-label-text-color: var(--tx2);
+    --metadata-input-text-color: var(--tx1);
+    --metadata-label-font-size: var(--font-ui-small);
+    --metadata-input-font-size: var(--font-ui-small);
+    --metadata-property-background-hover: var(--rb-nav-hover);
+    --metadata-divider-color: var(--ui1);
+  }
+  body:not(.is-mobile) :is(.mod-left-split,.mod-right-split) .workspace-leaf-content[data-type="outline"] {
+    --nav-item-weight-active: 550;
+    --nav-item-color-active: var(--ax1);
+  }
+  body:not(.is-mobile) :is(.mod-left-split,.mod-right-split) .search-input-container {
+    --search-icon-color: var(--tx2);
+    --background-modifier-form-field: var(--bg1);
+    --background-modifier-border-focus: var(--ax1);
+    --input-radius: 6px;
+  }
+
+  /* Rely on Obsidian's tab geometry so stacked, pinned and split tabs keep working. */
+  body:not(.is-mobile) .workspace-tab-header-container {
+    --tab-text-color: var(--tx2);
+    --tab-text-color-focused: var(--tx2);
+    --tab-text-color-active: var(--tx1);
+    --tab-text-color-focused-active: var(--rb-title, var(--ax1));
+    --tab-text-color-focused-active-current: var(--rb-title, var(--ax1));
+    --tab-divider-color: var(--ui1);
+  }
+  body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+    font-weight: 550;
+  }
+  body:not(.is-mobile) :is(.workspace-ribbon,.workspace-sidedock-vault-profile,.nav-header,
+      .sidebar-toggle-button,.workspace-tab-header-container,.view-header) .clickable-icon {
+    --background-modifier-hover: var(--rb-nav-hover);
+    border-radius: 6px;
+  }
+  body:not(.is-mobile) .status-bar {
+    --status-bar-background: var(--bg2);
+    --status-bar-border-color: var(--ui1);
+    --status-bar-text-color: var(--tx2);
+    --background-modifier-hover: var(--rb-nav-hover);
+    color: var(--tx2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Floating TOC and Editing Toolbar retain plugin placement and interaction. */
+  body:not(.is-mobile) .workspace-leaf-content .floating-toc-div {
+    --floating-toc-background-color: var(--bg1);
+    --floating-toc-header-background-color: var(--bg1);
+    --floating-toc-font-color: var(--tx2);
+    --floating-toc-hover-color: var(--ax1);
+    --floating-toc-highlight-color: var(--ax1);
+    --floating-toc-line-color: var(--tx3);
+    --floating-toc-font-size: var(--font-ui-small);
+  }
+  body:not(.is-mobile) .floating-toc-div .heading-list-item.located .line-wrap .line {
+    background: var(--ax1);
+  }
+  body:not(.is-mobile) .floating-toc-div .heading-list-item .text-wrap.located .text {
+    color: var(--ax1);
+  }
+  body:not(.is-mobile) :is(#editingToolbarModalBar, #editingToolbarPopoverBar):not(.editingToolbarCustomAesthetic,.editingToolbarGlassAesthetic) {
+    --background-modifier-border: var(--ui1);
+    --background-modifier-hover: var(--rb-nav-hover);
+    --text-muted: var(--tx2);
+    background-color: var(--bg1);
+    border-radius: 7px;
+  }
+  body:not(.is-mobile) :is(#editingToolbarModalBar, #editingToolbarPopoverBar)
+      :is(.editingToolbarCommandItem,button[class^="editingToolbarCommandsubItem"]):hover:not(:disabled) {
+    color: var(--ax1);
+    background-color: var(--rb-nav-hover);
+  }
+}

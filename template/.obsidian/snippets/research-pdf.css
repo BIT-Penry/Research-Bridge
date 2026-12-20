@@ -1,0 +1,164 @@
+/* Minimal + research-minimal. Style the reader chrome, never the document layers. */
+@media screen and (forced-colors: none) {
+  /* Paper Bridge's paper setting changes the backing paper only.
+     Keep the native image pixels, PDF ink and markup colors. */
+  body.theme-light .workspace-leaf-content[data-type="pdf"] { --annotator-paper: #f9f8f4; }
+  body.theme-dark .workspace-leaf-content[data-type="pdf"] { --annotator-paper: #dce2e9; }
+  .workspace-leaf-content[data-type="pdf"] {
+    --pdf-background: color-mix(in srgb, var(--bg2) 94%, var(--tx1));
+    --pdf-sidebar-background: var(--bg2);
+    --pdf-shadow: 0 0 0 1px var(--ui2), 0 2px 8px rgb(12 24 35 / 10%);
+    --pdf-thumbnail-shadow: 0 0 0 1px var(--ui2);
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-toolbar {
+    background-color: var(--bg1);
+    border-bottom-color: var(--ui2);
+    font-family: var(--font-interface);
+    font-variant-numeric: tabular-nums;
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-toolbar:not(.pdf-findbar) {
+    container: rb-pdf-tools / inline-size;
+    padding-block: 6px;
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-toolbar .clickable-icon {
+    flex-shrink: 0;
+    color: var(--tx2);
+    border-radius: 6px;
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-toolbar .clickable-icon:not(.mod-disabled):is(:hover,.is-active) {
+    color: var(--rb-title);
+    background-color: var(--nav-item-background-active);
+  }
+  .workspace-leaf-content[data-type="pdf"] input.pdf-page-input {
+    background-color: var(--bg2);
+    color: var(--rb-title);
+    border: 1px solid var(--ui2);
+    box-shadow: none;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .workspace-leaf-content[data-type="pdf"] :is(.pdf-page-numbers,.pdf-find-results-count) {
+    color: var(--tx2);
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-sidebar-container .thumbnail.selected {
+    border-color: var(--ax1);
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-sidebar-container .thumbnail.selected::after {
+    background-color: var(--ax1);
+    color: var(--bg1);
+  }
+  .workspace-leaf-content[data-type="pdf"] .popupWrapper .popupContent {
+    font-size: var(--font-ui-medium);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  /* React to the actual split pane. Keep the native toolbar's overflow and controls. */
+  @container rb-pdf-tools (max-width: 26rem) {
+    .pdf-toolbar-left, .pdf-toolbar-right { gap: 2px; }
+    .pdf-toolbar-spacer { width: 4px; }
+    .pdf-toolbar-left .pdf-page-input { padding-inline: 3px; }
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-findbar .pdf-search-wrapper {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-findbar .search-input-container {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .workspace-leaf-content[data-type="pdf"] .pdf-findbar input[type="search"] {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* Shared by standalone Annotator and the reader bundled with Paper Bridge. */
+  body :is(.annotator-selection-actions:not(.annotator-transcript-actions),.annotator-floating-composer:not(.is-sheet),.pb-ann-popover) {
+    --annotator-swatch-ring: var(--bg1);
+    background-color: var(--bg1);
+    color: var(--tx1);
+    border-block-color: var(--ui2);
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgb(10 21 31 / 10%), 0 8px 26px rgb(10 21 31 / 17%);
+  }
+  body .annotator-selection-actions button.annotator-selection-note,
+  body .annotator-sidebar .annotator-sidebar-tabs button.is-active,
+  body .pb-ann-popover .pb-ann-more {
+    color: var(--rb-title);
+    font-weight: 600;
+  }
+  body .annotator-floating-composer:not(.is-sheet):focus-within {
+    border-color: var(--ax1);
+  }
+  body :is(.annotator-floating-composer,.annotator-sidebar) .annotator-native-actions button.mod-cta:enabled {
+    background-color: var(--ax1);
+    color: var(--bg1);
+    font-weight: 600;
+  }
+  body :is(.annotator-floating-composer,.annotator-sidebar) .annotator-native-actions button.mod-cta:enabled:hover {
+    background-color: var(--ax2);
+  }
+  body .annotator-sidebar {
+    --annotator-label-color: var(--tx2);
+    --annotator-quote-color: var(--tx1);
+    --annotator-hairline: var(--ui2);
+  }
+  body .annotator-sidebar .annotator-sidebar-tabs button.is-active { border-color: var(--ax1); }
+  body .annotator-sidebar .annotator-card-comment,
+  body .pb-ann-popover .pb-ann-text {
+    font-size: var(--font-ui-medium);
+    line-height: 1.6;
+  }
+  body .pb-ann-popover .pb-ann-text { font-family: var(--font-text); }
+
+  /* Preserve the reader's native index, ink keys and compact filter breakpoint. */
+  body .pb-annotations.pb-center {
+    --pb-line: var(--ui2);
+    --pb-link: var(--ax1);
+  }
+  body .pb-center .pb-center-title { color: var(--rb-title); }
+  body .pb-annotations :is(.pb-ann-head,.pb-ann-bar,.pb-center-index,.pb-center-tools) {
+    font-family: var(--font-interface);
+    font-variant-numeric: tabular-nums;
+  }
+  body .pb-center .pb-center-search input[type="search"],
+  body .annotator-sidebar .annotator-search input[type="search"] {
+    background-color: var(--bg1);
+    box-shadow: inset 0 0 0 1px var(--ui2);
+    color: var(--tx1);
+    border-radius: 7px;
+  }
+  body .pb-center .pb-ann-quote {
+    background-color: var(--rb-quote);
+    color: var(--tx1);
+    padding-block: .34em;
+    padding-inline-end: .75em;
+    line-height: 1.58;
+    border-radius: 0 5px 5px 0;
+  }
+  body .pb-center .pb-ann-head a { font-weight: 550; text-underline-offset: .2em; }
+  body :is(.workspace-leaf-content[data-type="pdf"] .pdf-toolbar,.annotator-sidebar .annotator-search,.pb-center-search) :is(input,.clickable-icon):focus-visible {
+    outline: 2px solid var(--ax1);
+    outline-offset: -2px;
+  }
+  @container pb-center (max-width: 38em) {
+    .pb-center .pb-center-order, .pb-center .pb-center-fields {
+      flex-wrap: wrap;
+      gap: .3em .75em;
+    }
+    .pb-center .pb-center-fields { flex: 1 1 100%; }
+    .pb-center .pb-center-choice { min-width: min(8em, 100%); }
+  }
+}
+
+/* Let the native reader apply its selected page paper exactly once.
+   A second Minimal inversion would turn photos and plotted series into negatives. */
+@media screen and (forced-colors: none) {
+  body.theme-dark.pdf-invert-dark .workspace-leaf-content[data-type="pdf"] :is(.pdf-viewer,.pdfViewer) .canvasWrapper {
+    filter: var(--annotator-pdf-adjustments, none);
+    mix-blend-mode: normal;
+  }
+}

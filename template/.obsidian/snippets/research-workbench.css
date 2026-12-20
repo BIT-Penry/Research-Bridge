@@ -1,0 +1,66 @@
+/* Haven keeps its grid, responsive rules, cover and all Dataview interactions. */
+@media screen {
+  body:is(.theme-light,.theme-dark) .research-haven.research-komorebi {
+    --research-songti: var(--font-text);
+    --rk-base: var(--bg1);
+    --rk-text: var(--tx1);
+    --rk-muted: var(--tx2);
+    --rk-faint: color-mix(in srgb,var(--tx2) 83%,var(--bg1));
+    --rk-accent: var(--ax1);
+    --rk-cyan: var(--ax1);
+    --rk-cyan-soft: color-mix(in srgb,var(--ax1) 9%,transparent);
+    --rk-on-accent: var(--bg1);
+    --rk-note: var(--rb-title);
+    --rk-today: var(--ax2);
+    --rk-line: var(--ui1);
+    --rk-line-strong: var(--ui2);
+    --rk-surface-soft: var(--bg2);
+    --rk-input-bg: var(--bg1);
+    --rk-card-hover: var(--rb-quote);
+    --rk-clock: var(--rb-quote);
+    --rk-shadow-card: 0 1px 2px rgb(22 40 54 / .035);
+    --rk-shadow: 0 2px 6px rgb(22 40 54 / .04);
+    --rk-shadow-hover: 0 2px 7px rgb(22 40 54 / .085);
+    --hv-text: var(--tx1);
+    --hv-muted: var(--tx2);
+    --hv-faint: var(--rk-faint);
+    --hv-blue: var(--ax1);
+    --hv-card: var(--rk-card);
+    --hv-col: var(--bg2);
+    --hv-callout: var(--rb-quote);
+    --hv-line: var(--ui1);
+    --hv-hover: var(--rk-cyan-soft);
+  }
+  body.theme-light .research-haven.research-komorebi {
+    --rk-panel: rgb(255 254 251 / .96);
+    --rk-card: #fffefc;
+    --rk-heat-0: #e7ece6; --rk-heat-1: #badbd0; --rk-heat-2: #7ebcaf;
+    --rk-heat-3: #47958e; --rk-heat-4: #226565;
+  }
+  body.theme-dark .research-haven.research-komorebi {
+    --rk-panel: rgb(53 61 76 / .96);
+    --rk-card: #3e495b;
+    --rk-heat-0: #424e60; --rk-heat-1: #4f7584; --rk-heat-2: #6093a3;
+    --rk-heat-3: #82bac7; --rk-heat-4: #b2e7ea;
+  }
+  body .research-haven.research-komorebi .hv :is(.hv-title,.hv-db-title,.rk-panel-head,.hv-callout-head) {
+    color: var(--rb-title);
+  }
+  body .research-haven.research-komorebi .hv :is(button,input,select,textarea,.hv-tabs,.rk-collection,.hv-callout-head,.rk-panel-head,.hv-meta,.hv-db-head,.hv-nav,.hv-cal,.hv-clock,.rk-focus-time) {
+    font-family: var(--font-interface);
+    font-variant-numeric: tabular-nums;
+  }
+  body .research-haven.research-komorebi .hv :is([role="tab"],[role="button"],button):focus-visible {
+    outline: 2px solid var(--ax1);
+    outline-offset: 2px;
+  }
+  body .research-haven.research-komorebi .hv :is(.hv-icon,.rk-collection-icon) svg { stroke-width: 1.75; }
+  body .research-haven.research-komorebi .hv .hv-callout-quote .hv-callout-icon {
+    font-size: 0;
+  }
+  body .research-haven.research-komorebi .hv .hv-callout-quote .hv-callout-icon::after {
+    content: "“";
+    font: bold 20px/1 "Times New Roman",serif;
+    color: var(--ax1);
+  }
+}

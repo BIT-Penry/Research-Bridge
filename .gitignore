@@ -11,3 +11,8 @@ __pycache__/
 **/.obsidian/plugins/*/manifest.json
 **/.obsidian/plugins/*/data.json
 **/.trash/
+# Ship only the reviewed first-party plugin and the reader color preference.
+!/template/.obsidian/plugins/research-day-night/main.js
+!/template/.obsidian/plugins/research-day-night/manifest.json
+!/template/.obsidian/plugins/research-day-night/styles.css
+!/template/.obsidian/plugins/paper-bridge/reader/data.json

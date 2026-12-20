@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "Research Bridge/"
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 FOLDERS = ("Excalidraw", "收件箱", "论文笔记", "调研报告", "闲谈杂记/日常笔记")
 PLUGINS = json.loads((ROOT / "plugins.lock.json").read_bytes())
 
@@ -61,7 +61,12 @@ def build(cache):
             if path == "THIRD-PARTY.md":
                 data = data.replace(b"(template/.obsidian/", b"(../../.obsidian/")
         files[name] = data
-    if set(json.loads(files[".obsidian/community-plugins.json"])) != set(PLUGINS):
+    local = ".obsidian/plugins/research-day-night/"
+    if (json.loads(files[local + "manifest.json"])["id"] != "research-day-night"
+            or not files[local + "main.js"] or not files[local + "styles.css"]):
+        raise ValueError("Invalid bundled day/night plugin")
+    enabled = set(json.loads(files[".obsidian/community-plugins.json"]))
+    if enabled != set(PLUGINS) | {"research-day-night"}:
         raise ValueError("Community plugins and lock file disagree")
     with ThreadPoolExecutor(max_workers=4) as pool:
         for plugin in pool.map(lambda item: load_plugin(item, cache), PLUGINS.items()):
@@ -83,7 +88,7 @@ def build(cache):
     path.write_bytes(buffer.getvalue())
     checksum = sha256(buffer.getvalue()).hexdigest()
     (path.parent / "SHA256SUMS.txt").write_text(f"{checksum}  {path.name}\n", encoding="utf-8")
-    print(f"{len(PLUGINS)} plugins, {len(files)} entries, SHA256 {checksum}")
+    print(f"{len(PLUGINS)} community plugins + 1 local plugin, {len(files)} entries, SHA256 {checksum}")
 
 
 if __name__ == "__main__":

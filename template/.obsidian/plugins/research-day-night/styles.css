@@ -1,0 +1,25 @@
+/* Temporary focus. Never collapse the user's saved workspace or hide the tab strip. */
+@media screen {
+  body.rb-reading-focus:not(.is-mobile) .workspace > :is(.workspace-split.mod-left-split,.workspace-split.mod-right-split,.workspace-ribbon),
+  body.rb-reading-focus:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] :is(.floating-toc-div,#editingToolbarModalBar),
+  body.rb-reading-focus:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+    display: none !important;
+  }
+  body.rb-reading-focus .rb-focus-exit {
+    position: fixed;
+    bottom: calc(var(--status-bar-height, 24px) + 10px);
+    right: 20px;
+    z-index: var(--layer-status-bar, 15);
+    background: var(--background-primary);
+    color: var(--text-accent);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    box-shadow: none;
+    font: 500 var(--font-ui-small)/1.4 var(--font-interface);
+  }
+  body.rb-reading-focus .rb-focus-exit:is(:hover,:focus-visible) {
+    color: var(--text-normal);
+    outline: 2px solid var(--text-accent);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "research-day-night",
+  "name": "Research Bridge Day and Night",
+  "version": "1.1.0",
+  "minAppVersion": "1.15.0",
+  "description": "Use Flexoki from 07:00 and Nord from 19:00 local time. Toggle reading focus without changing the saved workspace.",
+  "author": "Research Bridge",
+  "isDesktopOnly": true
+}

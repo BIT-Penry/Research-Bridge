@@ -1,6 +1,10 @@
-# Research Bridge 1.0.1
+# Research Bridge 1.1.0 · Minimal
 
-[中文说明](附件/开始使用.md) · [English guide](https://github.com/BIT-Penry/Research-Bridge/blob/1.0.1/README.md) · [组件与许可](附件/许可/THIRD-PARTY.md)
+工作台使用 Minimal。启用随附的 Research Bridge Day and Night 插件后，电脑本地时间 07:00 切换为 Flexoki 暖白墨青，19:00 切换为 Nord 蓝灰夜读。
+
+Research Bridge uses Minimal. Enable the bundled Research Bridge Day and Night plugin for Flexoki at 07:00 and Nord at 19:00, both in local time.
+
+[中文说明](附件/开始使用.md) · [English guide](https://github.com/BIT-Penry/Research-Bridge/blob/main/README.md) · [组件与许可](附件/许可/THIRD-PARTY.md)
 
 在桌面版 Obsidian 1.15.0 或更高版本中打开这个文件夹。仅在确认信任插件和工作台脚本后启用社区插件。打开 [[科研工作台]]，切换到阅读视图。首页需要 Dataview 的 JavaScript 查询。
 

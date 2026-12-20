@@ -8,13 +8,21 @@ The dashboard and note templates are in Chinese. This guide explains the control
 
 ![Research dashboard with a monochrome F.02 humanoid robot banner, note counts, research collections and an activity heatmap](docs/images/workspace.png)
 
-*Browser preview with sample notes and simulated Obsidian APIs. The banner extends a photograph of the Figure 02 humanoid robot using OpenAI image generation.*
+*Dashboard layout preview from 1.0.1 with sample notes and simulated Obsidian APIs. The banner extends a photograph of the Figure 02 humanoid robot using OpenAI image generation.*
 
 ## Open the vault
 
 1. Install [Obsidian Desktop](https://obsidian.md/download) 1.15.0 or later. Download **Research-Bridge-1.0.1.zip** above. GitHub's automatic source archives omit the plugin binaries.
 2. Extract the ZIP to a new location. In Obsidian choose **Open folder as vault** and select the **Research Bridge** folder containing `科研工作台.md`, `附件` and the hidden `.obsidian` directory.
-3. Review the [dashboard script](template/科研工作台.md) and [20 bundled plugins](THIRD-PARTY.md). Enable community plugins only if you trust them. Open **科研工作台** in Reading view. If you see code, check that Dataview is enabled and **Enable JavaScript Queries** is on.
+3. Review the [dashboard script](template/科研工作台.md) and [20 community plugins and the local day/night plugin](THIRD-PARTY.md). Enable community plugins only if you trust them. Open **科研工作台** in Reading view. If you see code, check that Dataview is enabled and **Enable JavaScript Queries** is on.
+
+## Reading in Minimal
+
+The 1.0.1 download uses Blue Topaz. To try the Minimal setup on `main`, follow [Build from source](#build-from-source).
+
+Research Bridge Day and Night selects Flexoki at 07:00 and Nord at 19:00 local time. Disable the plugin to choose the theme manually. Run **Toggle reading focus** from the command palette to hide the sidebars temporarily. Click **退出专注** to bring them back.
+
+Notes use a plain background and a maximum width of 75rem. The dashboard keeps a faint dot grid. The file explorer shortens long titles with an ellipsis and keeps only the disclosure arrow on folders. The preferred fonts are SimSun for Chinese, Times New Roman for English and Maple Mono for code. Fonts are not bundled.
 
 ## Try the sample experiment
 
@@ -40,4 +48,4 @@ For an upgrade, back up your notes, attachments and hidden settings. Open each r
 
 With Python 3.9+ and network access, run `python3 scripts/build.py` from the repository root. It checks [template files](vault.lock.json) and [plugin releases](plugins.lock.json) against SHA-256 digests, then writes a ZIP and checksum file to `dist/`. For an offline build, supply `--cache PATH` with verified files under `PATH/<plugin-id>/`.
 
-The dashboard adapts [Haven by InlitX](https://github.com/InlitX/Obsidian-Dashboard-Gallery) and uses [Blue Topaz](https://github.com/whyt-byte/Blue-Topaz_Obsidian-css). See [component licenses and source links](THIRD-PARTY.md).
+The dashboard adapts [Haven by InlitX](https://github.com/InlitX/Obsidian-Dashboard-Gallery) and uses [Minimal](https://github.com/kepano/obsidian-minimal). See [component licenses and source links](THIRD-PARTY.md).

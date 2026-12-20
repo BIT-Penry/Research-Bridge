@@ -1,0 +1,134 @@
+/* Research Bridge · Reading view and Live Preview. Disable to restore research-minimal.
+   Leave source mode, print, note width and the user's font size alone. */
+@media screen {
+  body:is(.theme-light,.theme-dark) {
+    --font-text: "Times New Roman", "SimSun", "Songti SC", "STSong", serif;
+    --font-monospace: "Maple Mono NF CN", "Maple Mono", Menlo, monospace;
+  }
+  .workspace-leaf-content[data-type="markdown"] :is(
+    .markdown-reading-view > .markdown-preview-view,
+    .view-content > .markdown-source-view.mod-cm6.is-live-preview
+  ):not(.research-haven, .research-komorebi, .dashboard-layout):not(:has(.pb-center, .block-language-paper-annotation-center)) {
+
+    /* Restrict typography to Obsidian's own prose blocks. Embedded tools and
+       the mini editors in table cells have independent type and line metrics. */
+    & .markdown-preview-sizer > :is(.el-p, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-footnotes, .footnotes),
+    & > .cm-editor > .cm-scroller .cm-sizer > .cm-contentContainer > .cm-content > .cm-line:not(.HyperMD-frontmatter) {
+      --line-height-normal: 1.76;
+      --p-spacing: .9rem;
+      --heading-spacing: 1.55rem;
+      --h1-size: 1.6em;
+      --h2-size: 1.32em;
+      --h3-size: 1.16em;
+      --h4-size: 1.07em;
+      --h5-size: 1em;
+      --h6-size: .97em;
+      --h1-line-height: 1.32;
+      --h2-line-height: 1.38;
+      --h3-line-height: 1.45;
+      --h4-line-height: 1.5;
+      --h5-line-height: 1.55;
+      --h6-line-height: 1.55;
+      --h1-weight: 700;
+      --h4-weight: 600;
+      --h5-weight: 600;
+      --h6-weight: 600;
+      --list-spacing: .1em;
+      --blockquote-color: var(--tx1);
+      --blockquote-border-thickness: 3px;
+      --footnote-size: .92em;
+      --link-decoration: underline;
+      --link-external-decoration: underline;
+      --link-decoration-thickness: 1px;
+      --tag-size: .88em;
+      --tag-color: var(--ax1);
+      --tag-background: var(--rb-quote);
+      --tag-border-color: var(--ui1);
+      --code-size: .9em;
+      --code-background: var(--bg2);
+      --code-normal: var(--tx1);
+      --font-monospace: "Maple Mono NF CN", Menlo, monospace;
+      --highlight-background: var(--hl2);
+
+      & :is(a.internal-link, a.external-link, .cm-underline, .cm-url) {
+        text-underline-offset: .17em;
+        text-decoration-skip-ink: auto;
+        overflow-wrap: anywhere;
+      }
+      & :is(mark, .cm-highlight) {
+        border-radius: 2px;
+        box-decoration-break: clone;
+      }
+      & :is(code, pre, .cm-inline-code, .cm-math, mjx-container) {
+        text-autospace: no-autospace;
+      }
+    }
+
+    /* Keep real blank lines and CodeMirror's active-line/selection geometry. */
+    & .markdown-preview-sizer > :is(.el-p, .el-ul, .el-ol, .el-blockquote),
+    & > .cm-editor > .cm-scroller .cm-sizer > .cm-contentContainer > .cm-content > .cm-line:not(.HyperMD-header, .HyperMD-codeblock, .HyperMD-frontmatter, .HyperMD-table-row, .HyperMD-math) {
+      line-height: var(--line-height-normal);
+      line-break: strict;
+      text-autospace: normal;
+    }
+    & .markdown-preview-sizer > .el-h1 > h1 { font-size: var(--h1-size); }
+    & .markdown-preview-sizer > :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) > :is(h1,h2,h3,h4,h5,h6) {
+      margin-block: var(--heading-spacing) .52rem;
+      overflow-wrap: anywhere;
+    }
+    & .markdown-preview-sizer > :first-child > :is(h1,h2,h3,h4,h5,h6) { margin-block-start: 0; }
+    & .markdown-preview-sizer > :is(.el-ul, .el-ol) li > :is(ul, ol) { margin-block: .1em; }
+    & .markdown-preview-sizer > .el-blockquote > blockquote { padding: .46em .9em; }
+    & :is(.markdown-preview-sizer > .footnotes, .markdown-preview-sizer > .el-footnotes, .cm-line.HyperMD-footnote) {
+      --line-height-normal: 1.6;
+      --p-spacing: .5rem;
+      color: var(--tx2);
+    }
+
+    /* Size table cells once. In Live Preview leave handles and the cell
+       editor's own padding box intact. Wide tables scroll inside the block. */
+    & .markdown-preview-sizer > .el-table,
+    & .cm-content > .cm-table-widget {
+      --table-text-size: calc(var(--font-adaptive-normal) * .94);
+      --table-line-height: 1.55;
+      --table-cell-padding: .42em .68em;
+      --table-header-background: var(--table-thead-background-color);
+      --table-border-color: var(--ui1);
+      & table { font-size: inherit; font-variant-numeric: tabular-nums; }
+      & :is(td, th) { line-height: var(--table-line-height); }
+    }
+    & .markdown-preview-sizer > .el-table { overflow-x: auto; }
+    & .markdown-preview-sizer > .el-table :is(td, th) { padding: var(--table-cell-padding); }
+    & .markdown-preview-sizer > .el-pre > pre {
+      padding: .8rem 1rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    & .cm-content > .cm-line.HyperMD-codeblock {
+      line-height: 1.55;
+      text-autospace: no-autospace;
+    }
+    & :is(.markdown-preview-sizer > .el-div > .math-block, .markdown-preview-sizer > .math-block, .cm-content > .math-block) > mjx-container[display="true"] {
+      max-width: 100%;
+      overflow-x: auto;
+      margin-block: 0;
+      padding-block: .55em;
+    }
+
+    /* Paper Bridge emits a separate paragraph between its figure and source.
+       The caption shares the figure's left edge even when the pane narrows. */
+    & .markdown-preview-sizer > .el-p .image-embed[src*="main-figure"],
+    & .cm-content > .image-embed[src*="main-figure"] {
+      display: flex;
+      justify-content: center;
+    }
+    & .markdown-preview-sizer > div:has(.image-embed[src*="main-figure"]) + div:has(+ div a.external-link) > p,
+    & .cm-content > :is(.image-embed[src*="main-figure"], .cm-line:has(.image-embed[src*="main-figure"])) + .cm-line:has(> br:only-child) + .cm-line:not([class*="HyperMD-"]):not(:has(.cm-link, .cm-url)) {
+      max-width: 100%;
+      font-size: .92em;
+      line-height: 1.58;
+      color: var(--tx2);
+      overflow-wrap: anywhere;
+    }
+  }
+}

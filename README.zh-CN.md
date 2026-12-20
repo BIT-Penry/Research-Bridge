@@ -6,13 +6,21 @@
 
 ![黑白 F.02 人形机器人横幅下的科研工作台，包含研究集合、笔记统计与年度热力图](docs/images/workspace.png)
 
-*配图使用示例笔记和模拟的 Obsidian 接口在浏览器中渲染。黑白横幅由 OpenAI 图像工具基于 Figure 02 人形机器人照片扩展而成。*
+*配图展示 1.0.1 的工作台布局，使用示例笔记和模拟的 Obsidian 接口在浏览器中渲染。黑白横幅由 OpenAI 图像工具基于 Figure 02 人形机器人照片扩展而成。*
 
 ## 第一次打开
 
 1. 安装 [Obsidian 桌面版](https://obsidian.md/download) 1.15.0 或更高版本。下载上方的 **Research-Bridge-1.0.1.zip**。GitHub 自动生成的 Source code 包不含插件运行文件。
 2. 解压到新目录。在 Obsidian 选择「打开文件夹作为仓库」，选中 **Research Bridge** 文件夹。这一层应有 `科研工作台.md`、`附件` 和隐藏的 `.obsidian` 文件夹。
-3. 先了解[工作台脚本](template/科研工作台.md)和[随包提供的 20 个插件](THIRD-PARTY.md)，确认信任后再启用第三方插件。打开「科研工作台」并切到阅读视图。如果只看到代码，请确认 Dataview 和它的 **Enable JavaScript Queries** 均已开启。
+3. 先了解[工作台脚本](template/科研工作台.md)和[随包提供的 20 个社区插件和 1 个本地插件](THIRD-PARTY.md)，确认信任后再启用第三方插件。打开「科研工作台」并切到阅读视图。如果只看到代码，请确认 Dataview 和它的 **Enable JavaScript Queries** 均已开启。
+
+## 在 Minimal 中阅读
+
+上方 1.0.1 下载包仍使用 Blue Topaz。体验 `main` 分支的 Minimal 配置，请按文末说明从源码构建。
+
+Research Bridge Day and Night 按本地时间在 07:00 切换至 Flexoki 暖白墨青，19:00 切换至 Nord 蓝灰夜读。关闭该插件即可自行选择配色。在命令面板搜索「切换专注阅读」可暂时收起侧栏，点击「退出专注」即可恢复。
+
+笔记采用纯色背景，页宽上限为 75rem。工作台保留淡点阵。文件树中的长标题以省略号收尾，文件夹只保留展开箭头。中文优先使用宋体（SimSun），英文使用 Times New Roman，代码使用 Maple Mono。安装包不含字体。
 
 ## 用两篇示例走一遍
 
@@ -38,4 +46,4 @@
 
 使用 Python 3.9 或更高版本，在仓库根目录运行 `python3 scripts/build.py`。脚本会下载指定版本的插件，按[模板清单](vault.lock.json)和[插件清单](plugins.lock.json)核对 SHA-256，在 `dist/` 生成 ZIP 和校验文件。离线构建可加 `--cache 路径`，将已验证的插件文件按插件 ID 分目录存放。
 
-工作台基于 [InlitX 的 Haven](https://github.com/InlitX/Obsidian-Dashboard-Gallery) 改编，使用 [Blue Topaz 主题](https://github.com/whyt-byte/Blue-Topaz_Obsidian-css)。各组件的授权和源码见[第三方声明](THIRD-PARTY.md)。
+工作台基于 [InlitX 的 Haven](https://github.com/InlitX/Obsidian-Dashboard-Gallery) 改编，使用 [Minimal 主题](https://github.com/kepano/obsidian-minimal)。各组件的授权和源码见[第三方声明](THIRD-PARTY.md)。
