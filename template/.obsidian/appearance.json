@@ -1,9 +1,9 @@
 {
   "theme": "obsidian",
   "cssTheme": "Minimal",
-  "interfaceFontFamily": "Times New Roman, SimSun, Songti SC, STSong",
+  "interfaceFontFamily": "Times New Roman, Songti SC, SimSun, STSong",
   "monospaceFontFamily": "Maple Mono NF CN",
-  "textFontFamily": "Times New Roman, SimSun, Songti SC, STSong",
+  "textFontFamily": "Times New Roman, Songti SC, SimSun, STSong",
   "translucency": true,
   "baseFontSize": 17,
   "accentColor": "#83cbd1",

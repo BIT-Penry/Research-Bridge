@@ -1,6 +1,6 @@
 # Research Bridge
 
-[简体中文](README.zh-CN.md) · **[Download 1.0.1 for Obsidian Desktop](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.0.1/Research-Bridge-1.0.1.zip)** · [Release notes and checksums](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.0.1)
+[简体中文](README.zh-CN.md) · **[Download 1.1.0 for Obsidian Desktop](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.1.0/Research-Bridge-1.1.0.zip)** · [Release notes and checksums](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.1.0)
 
 Research Bridge is an Obsidian vault for reading papers, planning experiments and tracking the next thing to test. Start with a paper link, keep notes beside the PDF and follow a task back to the note where you wrote it.
 
@@ -8,21 +8,21 @@ The dashboard and note templates are in Chinese. This guide explains the control
 
 ![Research dashboard with a monochrome F.02 humanoid robot banner, note counts, research collections and an activity heatmap](docs/images/workspace.png)
 
-*Dashboard layout preview from 1.0.1 with sample notes and simulated Obsidian APIs. The banner extends a photograph of the Figure 02 humanoid robot using OpenAI image generation.*
+*These browser previews use the 1.1.0 styles, sample notes and simulated Obsidian APIs. The banner extends a photograph of the Figure 02 humanoid robot using OpenAI image generation.*
 
 ## Open the vault
 
-1. Install [Obsidian Desktop](https://obsidian.md/download) 1.15.0 or later. Download **Research-Bridge-1.0.1.zip** above. GitHub's automatic source archives omit the plugin binaries.
+1. Install [Obsidian Desktop](https://obsidian.md/download) 1.15.0 or later. Download **Research-Bridge-1.1.0.zip** above. GitHub's automatic source archives omit the plugin binaries.
 2. Extract the ZIP to a new location. In Obsidian choose **Open folder as vault** and select the **Research Bridge** folder containing `科研工作台.md`, `附件` and the hidden `.obsidian` directory.
 3. Review the [dashboard script](template/科研工作台.md) and [20 community plugins and the local day/night plugin](THIRD-PARTY.md). Enable community plugins only if you trust them. Open **科研工作台** in Reading view. If you see code, check that Dataview is enabled and **Enable JavaScript Queries** is on.
 
 ## Reading in Minimal
 
-The 1.0.1 download uses Blue Topaz. To try the Minimal setup on `main`, follow [Build from source](#build-from-source).
-
 Research Bridge Day and Night selects Flexoki at 07:00 and Nord at 19:00 local time. Disable the plugin to choose the theme manually. Run **Toggle reading focus** from the command palette to hide the sidebars temporarily. Click **退出专注** to bring them back.
 
-Notes use a plain background and a maximum width of 75rem. The dashboard keeps a faint dot grid. The file explorer shortens long titles with an ellipsis and keeps only the disclosure arrow on folders. The preferred fonts are SimSun for Chinese, Times New Roman for English and Maple Mono for code. Fonts are not bundled.
+Notes use a plain background and a maximum width of 75rem. The dashboard keeps a faint dot grid. The file explorer shortens long titles with an ellipsis and keeps only the disclosure arrow on folders. Chinese text uses Songti SC with bold headings and regular body text, falling back to SimSun where needed. English uses Times New Roman and code uses Maple Mono. Fonts are not bundled.
+
+![The same experiment log in Flexoki and Nord, showing a bold heading, regular body text and a comparison table](docs/images/reading.png)
 
 ## Try the sample experiment
 
@@ -30,7 +30,7 @@ Open **知识笔记** (knowledge notes) and select **示例 · 实验为什么�
 
 Back on the dashboard, find **科研任务 → 无日期** (tasks without a due date). Check the task to choose a metric, then open the source note to see the saved checkbox. Search **示例** in **知识画廊** (gallery) to find both examples. You can delete them after the walkthrough.
 
-![Browser preview of the task board above two linked example notes](docs/images/notes.png)
+![Nord task board with an undated task and two example notes in the gallery](docs/images/notes.png)
 
 ## Read a paper
 

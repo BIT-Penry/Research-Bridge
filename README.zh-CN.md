@@ -1,26 +1,26 @@
 # Research Bridge · 科研工作台
 
-[English](README.md) · **[下载 1.0.1 完整包](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.0.1/Research-Bridge-1.0.1.zip)** · [版本说明与校验文件](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.0.1)
+[English](README.md) · **[下载 1.1.0 完整包](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.1.0/Research-Bridge-1.1.0.zip)** · [版本说明与校验文件](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.1.0)
 
 读论文时想到一个值得验证的细节，可以直接在笔记里写下待办。下次打开科研工作台，点任务就能回到当时的笔记，接着设计实验。论文、批注、实验记录和任务都保存在自己的 Obsidian 仓库里。
 
 ![黑白 F.02 人形机器人横幅下的科研工作台，包含研究集合、笔记统计与年度热力图](docs/images/workspace.png)
 
-*配图展示 1.0.1 的工作台布局，使用示例笔记和模拟的 Obsidian 接口在浏览器中渲染。黑白横幅由 OpenAI 图像工具基于 Figure 02 人形机器人照片扩展而成。*
+*本页配图均为浏览器预览，使用 1.1.0 的主题样式、示例笔记和模拟的 Obsidian 接口。黑白横幅由 OpenAI 图像工具基于 Figure 02 人形机器人照片扩展而成。*
 
 ## 第一次打开
 
-1. 安装 [Obsidian 桌面版](https://obsidian.md/download) 1.15.0 或更高版本。下载上方的 **Research-Bridge-1.0.1.zip**。GitHub 自动生成的 Source code 包不含插件运行文件。
+1. 安装 [Obsidian 桌面版](https://obsidian.md/download) 1.15.0 或更高版本。下载上方的 **Research-Bridge-1.1.0.zip**。GitHub 自动生成的 Source code 包不含插件运行文件。
 2. 解压到新目录。在 Obsidian 选择「打开文件夹作为仓库」，选中 **Research Bridge** 文件夹。这一层应有 `科研工作台.md`、`附件` 和隐藏的 `.obsidian` 文件夹。
 3. 先了解[工作台脚本](template/科研工作台.md)和[随包提供的 20 个社区插件和 1 个本地插件](THIRD-PARTY.md)，确认信任后再启用第三方插件。打开「科研工作台」并切到阅读视图。如果只看到代码，请确认 Dataview 和它的 **Enable JavaScript Queries** 均已开启。
 
 ## 在 Minimal 中阅读
 
-上方 1.0.1 下载包仍使用 Blue Topaz。体验 `main` 分支的 Minimal 配置，请按文末说明从源码构建。
-
 Research Bridge Day and Night 按本地时间在 07:00 切换至 Flexoki 暖白墨青，19:00 切换至 Nord 蓝灰夜读。关闭该插件即可自行选择配色。在命令面板搜索「切换专注阅读」可暂时收起侧栏，点击「退出专注」即可恢复。
 
-笔记采用纯色背景，页宽上限为 75rem。工作台保留淡点阵。文件树中的长标题以省略号收尾，文件夹只保留展开箭头。中文优先使用宋体（SimSun），英文使用 Times New Roman，代码使用 Maple Mono。安装包不含字体。
+笔记采用纯色背景，页宽上限为 75rem。工作台保留淡点阵。文件树中的长标题以省略号收尾，文件夹只保留展开箭头。中文优先使用宋体-简（Songti SC），缺少时回退到 SimSun 等字体。标题加粗，普通正文保持常规字重。英文使用 Times New Roman，代码使用 Maple Mono。安装包不含字体。
+
+![同一篇实验记录在 Flexoki 暖白和 Nord 蓝灰配色中的标题、正文和表格对照](docs/images/reading.png)
 
 ## 用两篇示例走一遍
 
@@ -28,7 +28,7 @@ Research Bridge Day and Night 按本地时间在 07:00 切换至 Flexoki 暖白�
 
 回到「科研任务 → 无日期」，勾选「为下一次对照实验选一个评价指标」，再打开来源笔记，就能看到同步后的复选框。在知识画廊搜「示例」可以找回这两篇笔记，熟悉后可自行删除。
 
-![科研任务按日期分组，下面的知识画廊列出基线笔记和对照实验记录](docs/images/notes.png)
+![Nord 夜间模式下的科研任务与知识画廊，显示一条无日期任务和两篇示例笔记](docs/images/notes.png)
 
 ## 导入自己的第一篇论文
 

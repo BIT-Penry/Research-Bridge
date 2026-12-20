@@ -41,12 +41,13 @@ body.theme-dark, body.theme-dark.minimal-nord-dark {
   --table-thead-background-color: #3b4252;
 }
 body:is(.theme-light,.theme-dark) {
-  /* Latin first, then SimSun for Han. Share the same stack across both Markdown modes and the UI. */
-  --font-text: "Times New Roman", "SimSun", "Songti SC", "STSong", serif;
+  /* Latin first, then Songti SC for Han. Share the same stack across both Markdown modes and the UI. */
+  --font-text: "Times New Roman", "Songti SC", "SimSun", "STSong", serif;
   --font-interface: var(--font-text);
   --font-editor: var(--font-text);
   --font-editor-theme: var(--font-text);
   --font-heading: var(--font-text);
+  --normal-weight: 400;
   --line-height-normal: 1.75;
   --line-height: 1.75;
   --text-accent: var(--ax1);
@@ -80,8 +81,13 @@ body :is(.markdown-preview-view, .markdown-source-view.mod-cm6):not(.research-ha
   --h1-size: 1.65em;
   --h2-size: 1.27em;
   --h3-size: 1.12em;
+  --inline-title-weight: 700;
+  --h1-weight: 700;
   --h2-weight: 700;
-  --h3-weight: 600;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
   --blockquote-background-color: var(--rb-quote);
   --blockquote-border-color: var(--ax1);
   --blockquote-font-style: normal;
