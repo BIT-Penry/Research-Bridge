@@ -1,0 +1,190 @@
+/* Research Bridge · Markdown list levels. Screen only. Source text, task
+   controls and folding remain native. Switch off this snippet to revert. */
+@media screen {
+  .workspace-leaf-content[data-type="markdown"] :is(
+    .markdown-reading-view > .markdown-preview-view,
+    .view-content > .markdown-source-view.mod-cm6.is-live-preview
+  ):not(.research-haven, .research-komorebi, .dashboard-layout):not(:has(.pb-center, .block-language-paper-annotation-center)) {
+    --rb-list-ink: var(--ax1, var(--text-accent));
+    --rb-teal: #359a90;
+    --rb-blue: #6685c2;
+    --rb-ochre: #bf8543;
+    body.theme-dark & {
+      --rb-teal: #78d6c7;
+      --rb-blue: #9fb7fa;
+      --rb-ochre: #eac088;
+    }
+
+    /* Continuous rails and rounded elbows. Keep the fold and checkbox hit areas. */
+    & .markdown-preview-sizer > :is(.el-ol, .el-ul) li li,
+    & .cm-content > :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):not(.HyperMD-quote, .HyperMD-codeblock) {
+      --rb-strength: 57%;
+      --rb-weight: 2px;
+      --rb-branch: color-mix(in srgb, var(--rb-hue) var(--rb-strength), transparent);
+      &:hover, &.cm-active {
+        --rb-strength: 95%;
+        --rb-weight: 3px;
+      }
+      &::before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        top: 0;
+        height: calc(.98em + 1px);
+        width: 1em;
+        border-inline-start: var(--rb-weight) solid var(--rb-branch);
+        border-bottom: var(--rb-weight) solid var(--rb-branch);
+        border-end-start-radius: .46em;
+      }
+      &::after {
+        position: absolute;
+        pointer-events: none;
+        top: .57em;
+        bottom: 0;
+        width: var(--rb-weight);
+        background: var(--rb-branch);
+      }
+    }
+
+    & .markdown-preview-sizer > :is(.el-ol, .el-ul),
+    & > .cm-editor > .cm-scroller .cm-sizer > .cm-contentContainer > .cm-content > .HyperMD-list-line {
+      --list-marker-color: var(--rb-list-ink);
+      --list-marker-color-collapsed: var(--rb-list-ink);
+      --list-bullet-size: .34em;
+      --list-bullet-radius: 50%;
+      --list-bullet-border: none;
+    }
+
+    /* Reading view. Count structural depth across both ol and ul. */
+    & .markdown-preview-sizer > :is(.el-ol, .el-ul) {
+      & > :is(ol, ul) > li { margin-inline-start: 1.75em; }
+      & ol > li::marker { font-weight: 600; }
+      & li > :is(ol, ul) {
+        --list-numbered-style: lower-alpha;
+        &::before { display: none; }
+        & > li {
+          margin-inline-start: 2em;
+          --rb-hue: var(--rb-teal);
+          &::before, &::after { inset-inline-start: -2.5em; }
+          &:not(:last-child)::after { content: ""; }
+          &:has(~ li:hover) { --rb-strength: 95%; --rb-weight: 3px; }
+          & > .list-bullet::after {
+            background: transparent;
+            border: 1.35px solid var(--list-marker-color);
+            width: .42em;
+            height: .42em;
+          }
+        }
+      }
+      & li li > :is(ol, ul) {
+        --list-numbered-style: lower-roman;
+        & > li { --rb-hue: var(--rb-blue); }
+        &:is(ol) > li {
+          margin-inline-start: 2.5em;
+          &::before, &::after { inset-inline-start: -3em; }
+        }
+        & > li > .list-bullet::after {
+          background: var(--list-marker-color);
+          border: none;
+          border-radius: .04em;
+          width: .33em;
+          height: .33em;
+        }
+      }
+      & li li li > :is(ol, ul) {
+        --list-numbered-style: decimal;
+        & > li { --rb-hue: var(--rb-ochre); }
+      }
+    }
+
+    /* Live Preview. Keep the numeric token in flow for the caret, selection
+       and Obsidian's hanging-indent measurement. No changes to source mode. */
+    & > .cm-editor > .cm-scroller .cm-sizer > .cm-contentContainer > .cm-content {
+      counter-reset: rb-alpha rb-roman;
+      & > .HyperMD-list-line .cm-formatting-list-ol { font-weight: 600; color: var(--rb-list-ink); }
+      & > .HyperMD-list-line .cm-formatting-list-ul { padding-inline-end: .25em; }
+      & > .HyperMD-list-line-3 .cm-formatting-list-ol { padding-inline-start: 1.25em; }
+      & > .HyperMD-list-line-1:not(.HyperMD-list-line-nobullet),
+      & > .cm-line:not(.HyperMD-list-line):not(:has(> br:only-child)) {
+        counter-set: rb-alpha 0 rb-roman 0;
+      }
+      & > .HyperMD-list-line-2:not(.HyperMD-list-line-nobullet) {
+        counter-set: rb-roman 0;
+        &:has(.cm-formatting-list-ol) {
+          counter-increment: rb-alpha;
+          --rb-label: counter(rb-alpha, lower-alpha) ".";
+        }
+        &:has(.cm-formatting-list-ul) { counter-set: rb-alpha 0 rb-roman 0; }
+        & .list-bullet::after {
+          background: transparent;
+          border: 1.35px solid var(--list-marker-color);
+          width: .42em;
+          height: .42em;
+        }
+      }
+      & > .HyperMD-list-line-3:not(.HyperMD-list-line-nobullet) {
+        &:has(.cm-formatting-list-ol) {
+          counter-increment: rb-roman;
+          --rb-label: counter(rb-roman, lower-roman) ".";
+        }
+        &:has(.cm-formatting-list-ul) { counter-set: rb-roman 0; }
+      }
+      & > :is(.HyperMD-list-line-2, .HyperMD-list-line-3):not(.HyperMD-task-line, .HyperMD-list-line-nobullet) .cm-formatting-list-ol {
+        position: relative;
+        color: transparent;
+        &::after {
+          content: var(--rb-label);
+          position: absolute;
+          pointer-events: none;
+          user-select: none;
+          inset-inline-end: .25em;
+          top: 50%;
+          transform: translateY(-50%);
+          text-indent: 0;
+          color: var(--rb-list-ink);
+        }
+      }
+      & > :is(.HyperMD-list-line-3, .HyperMD-list-line-4) .list-bullet::after {
+        border-radius: .04em;
+        width: .33em;
+        height: .33em;
+      }
+      & > .HyperMD-list-line-2 { --rb-indent: 2em; --rb-hue: var(--rb-teal); }
+      & > .HyperMD-list-line-3 { --rb-indent: 4em; --rb-hue: var(--rb-blue); }
+      & > .HyperMD-list-line-4 { --rb-indent: 6em; --rb-hue: var(--rb-ochre); }
+      & > :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):not(.HyperMD-quote, .HyperMD-codeblock) {
+        position: relative;
+        & .cm-hmd-list-indent { min-inline-size: var(--rb-indent); text-indent: 0; }
+        & .cm-indent::before { display: none; }
+        &::before, &::after { inset-inline-start: calc(var(--rb-indent) - .75em); }
+        &.HyperMD-list-line-nobullet::before { height: 100%; border-bottom: 0; border-radius: 0; }
+      }
+      & > .HyperMD-list-line-2:has(+ :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4)),
+      & > .HyperMD-list-line-3:has(+ :is(.HyperMD-list-line-3, .HyperMD-list-line-4)),
+      & > .HyperMD-list-line-4:has(+ .HyperMD-list-line-4) {
+        &:not(.HyperMD-list-line-nobullet, .HyperMD-quote, .HyperMD-codeblock)::after { content: ""; }
+      }
+      /* In the editor lines are siblings. Carry the ancestor colours down
+         through deeper lines without creating extra text or selection targets. */
+      & > :is(.HyperMD-list-line-3, .HyperMD-list-line-4):not(.HyperMD-quote, .HyperMD-codeblock) .cm-hmd-list-indent::before {
+        content: "";
+        pointer-events: none;
+        position: absolute;
+        inset-inline-start: 1.25em;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: color-mix(in srgb, var(--rb-teal) 57%, transparent);
+      }
+      & > :is(.HyperMD-list-line-3, .HyperMD-list-line-4):not(:has(+ :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4))) .cm-hmd-list-indent::before {
+        mask-image: linear-gradient(black, transparent);
+      }
+      & > .HyperMD-list-line-4 .cm-hmd-list-indent::before {
+        width: calc(2em + 2px);
+        background:
+          linear-gradient(color-mix(in srgb, var(--rb-teal) 57%, transparent) 0 0) left / 2px 100% no-repeat,
+          linear-gradient(color-mix(in srgb, var(--rb-blue) 57%, transparent) 0 0) right / 2px 100% no-repeat;
+      }
+    }
+  }
+}

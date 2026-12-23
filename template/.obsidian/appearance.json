@@ -15,7 +15,8 @@
     "research-typeset",
     "research-navigation",
     "research-pdf",
-    "research-workbench"
+    "research-workbench",
+    "research-lists"
   ],
   "baseFontSizeAction": true
 }
