@@ -1,12 +1,12 @@
 # Third-party notices · 第三方声明
 
-Research Bridge 1.1.1 ships a collection of separate works. Each retains its own terms. The links below give free access to the corresponding source for each distributed version, including build scripts. Keep this document, the licenses directory and embedded notices with the vault.
+Research Bridge 1.1.2 ships a collection of separate works. Each retains its own terms. The links below give free access to the corresponding source for each distributed version, including build scripts. Keep this document, the licenses directory and embedded notices with the vault.
 
 各组件独立授权。下表提供对应版本的源码与许可证。再分发时请保留本文件、licenses 目录与组件内的版权声明。
 
 - Dashboard and CSS adapted from [Haven by InlitX](https://github.com/InlitX/Obsidian-Dashboard-Gallery) · [MIT](licenses/InlitX.txt). Research Bridge adds Chinese research workflows, a heatmap, task views and paper navigation.
 - [Minimal](https://github.com/kepano/obsidian-minimal) 8.1.6 · [MIT](licenses/Minimal.txt). The bundled [Research Bridge Day and Night plugin](template/.obsidian/plugins/research-day-night/main.js) runs locally.
-- [Blue Topaz](https://github.com/whyt-byte/Blue-Topaz_Obsidian-css) 2026011402 · [MIT](licenses/BlueTopaz.txt).
+- [Blue Topaz](https://github.com/whyt-byte/Blue-Topaz_Obsidian-css) 2026011402 · [MIT](licenses/BlueTopaz.txt). The hover guides in [research-lists.css](template/.obsidian/snippets/research-lists.css) use its connected indent styles. The snippet includes the original attribution and license.
 - Paper Bridge includes its own reader notices and [build instructions](template/.obsidian/plugins/paper-bridge/docs/reader-source.md). [Complete corresponding source](https://github.com/BIT-Penry/Paper-Bridge/releases/download/0.2.3/paper-bridge-0.2.3-source.zip).
 - For [Clear Unused Images](https://github.com/ozntel/oz-clear-unused-images-obsidian/blob/1.1.1/package.json) and [Mindmap NextGen](https://github.com/james-tindal/obsidian-mindmap-nextgen/blob/1.17.0/package.json), the tagged package manifest declares the license. Standard license texts are supplied for those two projects.
 

@@ -1,3 +1,18 @@
+/*
+Partial style(s) is(are) sourced or adapted from Blue Topaz (https://github.com/PKM-er/Blue-Topaz_Obsidian-css), and I would like to express my appreciation to WhyI (https://github.com/whyt-byte) and pkmer.cn (https://pkmer.cn).
+*/
+/*
+MIT License
+
+Copyright (c) 2020 whyt-byte
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+
 /* Research Bridge · Markdown list levels. Screen only. Source text, task
    controls and folding remain native. Switch off this snippet to revert. */
 @media screen {
@@ -6,45 +21,15 @@
     .view-content > .markdown-source-view.mod-cm6.is-live-preview
   ):not(.research-haven, .research-komorebi, .dashboard-layout):not(:has(.pb-center, .block-language-paper-annotation-center)) {
     --rb-list-ink: var(--ax1, var(--text-accent));
-    --rb-teal: #359a90;
-    --rb-blue: #6685c2;
-    --rb-ochre: #bf8543;
-    body.theme-dark & {
-      --rb-teal: #78d6c7;
-      --rb-blue: #9fb7fa;
-      --rb-ochre: #eac088;
-    }
 
-    /* Continuous rails and rounded elbows. Keep the fold and checkbox hit areas. */
-    & .markdown-preview-sizer > :is(.el-ol, .el-ul) li li,
-    & .cm-content > :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):not(.HyperMD-quote, .HyperMD-codeblock) {
-      --rb-strength: 57%;
-      --rb-weight: 2px;
-      --rb-branch: color-mix(in srgb, var(--rb-hue) var(--rb-strength), transparent);
-      &:hover, &.cm-active {
-        --rb-strength: 95%;
-        --rb-weight: 3px;
-      }
-      &::before {
-        content: "";
-        position: absolute;
-        pointer-events: none;
-        top: 0;
-        height: calc(.98em + 1px);
-        width: 1em;
-        border-inline-start: var(--rb-weight) solid var(--rb-branch);
-        border-bottom: var(--rb-weight) solid var(--rb-branch);
-        border-end-start-radius: .46em;
-      }
-      &::after {
-        position: absolute;
-        pointer-events: none;
-        top: .57em;
-        bottom: 0;
-        width: var(--rb-weight);
-        background: var(--rb-branch);
-      }
-    }
+    /* Use the installed Blue Topaz list measurements without changing
+       Minimal's global radius, text spacing or note width. */
+    --list-indent: calc(var(--indent-unit, .5625em) * var(--indent-size, 4));
+    --font-size-list: 1em;
+    --list-spacing-bt: 1;
+    --bt-indentation-width-hover: 3px;
+    --bt-connected-indent-line-color: #FFA8A8;
+    body.theme-dark & { --bt-connected-indent-line-color: #926a6a; }
 
     & .markdown-preview-sizer > :is(.el-ol, .el-ul),
     & > .cm-editor > .cm-scroller .cm-sizer > .cm-contentContainer > .cm-content > .HyperMD-list-line {
@@ -63,11 +48,7 @@
         --list-numbered-style: lower-alpha;
         &::before { display: none; }
         & > li {
-          margin-inline-start: 2em;
-          --rb-hue: var(--rb-teal);
-          &::before, &::after { inset-inline-start: -2.5em; }
-          &:not(:last-child)::after { content: ""; }
-          &:has(~ li:hover) { --rb-strength: 95%; --rb-weight: 3px; }
+          margin-inline-start: var(--list-indent);
           & > .list-bullet::after {
             background: transparent;
             border: 1.35px solid var(--list-marker-color);
@@ -78,11 +59,6 @@
       }
       & li li > :is(ol, ul) {
         --list-numbered-style: lower-roman;
-        & > li { --rb-hue: var(--rb-blue); }
-        &:is(ol) > li {
-          margin-inline-start: 2.5em;
-          &::before, &::after { inset-inline-start: -3em; }
-        }
         & > li > .list-bullet::after {
           background: var(--list-marker-color);
           border: none;
@@ -93,7 +69,6 @@
       }
       & li li li > :is(ol, ul) {
         --list-numbered-style: decimal;
-        & > li { --rb-hue: var(--rb-ochre); }
       }
     }
 
@@ -149,42 +124,214 @@
         width: .33em;
         height: .33em;
       }
-      & > .HyperMD-list-line-2 { --rb-indent: 2em; --rb-hue: var(--rb-teal); }
-      & > .HyperMD-list-line-3 { --rb-indent: 4em; --rb-hue: var(--rb-blue); }
-      & > .HyperMD-list-line-4 { --rb-indent: 6em; --rb-hue: var(--rb-ochre); }
-      & > :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):not(.HyperMD-quote, .HyperMD-codeblock) {
-        position: relative;
-        & .cm-hmd-list-indent { min-inline-size: var(--rb-indent); text-indent: 0; }
+      & > .HyperMD-list-line { position: relative; }
+      & > .HyperMD-list-line-2 { --rb-indent: var(--list-indent); }
+      & > .HyperMD-list-line-3 { --rb-indent: calc(2 * var(--list-indent)); }
+      & > .HyperMD-list-line-4 { --rb-indent: calc(3 * var(--list-indent)); }
+      & > .HyperMD-list-line-5 { --rb-indent: calc(4 * var(--list-indent)); }
+      & > .HyperMD-list-line-6 { --rb-indent: calc(5 * var(--list-indent)); }
+      & > .HyperMD-list-line-7 { --rb-indent: calc(6 * var(--list-indent)); }
+      & > .HyperMD-list-line:not(.HyperMD-quote, .HyperMD-codeblock) {
+        & .cm-hmd-list-indent { min-inline-size: var(--rb-indent, 0px); text-indent: 0; }
         & .cm-indent::before { display: none; }
-        &::before, &::after { inset-inline-start: calc(var(--rb-indent) - .75em); }
-        &.HyperMD-list-line-nobullet::before { height: 100%; border-bottom: 0; border-radius: 0; }
       }
-      & > .HyperMD-list-line-2:has(+ :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4)),
-      & > .HyperMD-list-line-3:has(+ :is(.HyperMD-list-line-3, .HyperMD-list-line-4)),
-      & > .HyperMD-list-line-4:has(+ .HyperMD-list-line-4) {
-        &:not(.HyperMD-list-line-nobullet, .HyperMD-quote, .HyperMD-codeblock)::after { content: ""; }
-      }
-      /* In the editor lines are siblings. Carry the ancestor colours down
-         through deeper lines without creating extra text or selection targets. */
-      & > :is(.HyperMD-list-line-3, .HyperMD-list-line-4):not(.HyperMD-quote, .HyperMD-codeblock) .cm-hmd-list-indent::before {
-        content: "";
-        pointer-events: none;
-        position: absolute;
-        inset-inline-start: 1.25em;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background: color-mix(in srgb, var(--rb-teal) 57%, transparent);
-      }
-      & > :is(.HyperMD-list-line-3, .HyperMD-list-line-4):not(:has(+ :is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4))) .cm-hmd-list-indent::before {
-        mask-image: linear-gradient(black, transparent);
-      }
-      & > .HyperMD-list-line-4 .cm-hmd-list-indent::before {
-        width: calc(2em + 2px);
-        background:
-          linear-gradient(color-mix(in srgb, var(--rb-teal) 57%, transparent) 0 0) left / 2px 100% no-repeat,
-          linear-gradient(color-mix(in srgb, var(--rb-blue) 57%, transparent) 0 0) right / 2px 100% no-repeat;
-      }
+    }
+
+    &.markdown-preview-view .markdown-preview-sizer > :is(.el-ol, .el-ul) li::before,
+    &.is-live-preview .HyperMD-list-line::before,
+    &.is-live-preview .HyperMD-list-line::after {
+      --radius-m: 7px;
+      pointer-events: none;
+    }
+
+    /* Connected indent on hover · Blue Topaz 2026011402 */
+    /* Adapted from https://gist.github.com/KillyMXI/cbef8edff6dd55d9e6ea4df66567e9b1 */
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-1:not(:has(~ .HyperMD-list-line-1 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4, .HyperMD-list-line-3, .HyperMD-list-line-2):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-1:not(:has(~ .HyperMD-list-line-1 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-2:hover, ~ .HyperMD-list-line-2 ~ :is(.HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover))::before {
+      --list-threading-offset: 1em;
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4, .HyperMD-list-line-3):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-3:hover, ~ .HyperMD-list-line-3 ~ :is(.HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover))::before {
+      --list-threading-offset: calc(1em + var(--list-indent));
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-4:hover, ~ .HyperMD-list-line-4 ~ :is(.HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover))::before {
+      --list-threading-offset: calc(1em + 2 * var(--list-indent));
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-5:hover, ~ .HyperMD-list-line-5 ~ :is(.HyperMD-list-line-6, .HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-6, .HyperMD-list-line-7):hover))::before {
+      --list-threading-offset: calc(1em + 3 * var(--list-indent));
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-6:hover, ~ .HyperMD-list-line-6 ~ :is(.HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-7):hover))::before {
+      --list-threading-offset: calc(1em + 4 * var(--list-indent));
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-7:hover, ~ .HyperMD-list-line-7 ~ :is(.HyperMD-list-line-8):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-7:not(:has(~ .HyperMD-list-line-7 ~ .HyperMD-list-line:hover)):hover::before {
+      --list-threading-offset: calc(1em + 5 * var(--list-indent));
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4, .HyperMD-list-line-3):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-3:hover, ~ .HyperMD-list-line-3 ~ :is(.HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover))::before {
+      filter: hue-rotate(60deg);
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-4:hover, ~ .HyperMD-list-line-4 ~ :is(.HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover))::before {
+      filter: hue-rotate(120deg);
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-5:hover, ~ .HyperMD-list-line-5 ~ :is(.HyperMD-list-line-6, .HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-6, .HyperMD-list-line-7):hover))::before {
+      filter: hue-rotate(180deg);
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-6:hover, ~ .HyperMD-list-line-6 ~ :is(.HyperMD-list-line-7):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-7):hover))::before {
+      filter: hue-rotate(240deg);
+    }
+
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-7:hover, ~ .HyperMD-list-line-7 ~ :is(.HyperMD-list-line-8):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-7:not(:has(~ .HyperMD-list-line-7 ~ .HyperMD-list-line:hover)):hover::before {
+      filter: hue-rotate(300deg);
+    }
+
+    /* tails */
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-1:not(:has(~ .HyperMD-list-line-1 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4, .HyperMD-list-line-3, .HyperMD-list-line-2):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4, .HyperMD-list-line-3):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6):hover)::after,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)):has(~ :is(.HyperMD-list-line-7):hover)::after {
+      content: "";
+      position: absolute;
+      left: var(--list-threading-offset);
+      bottom: 0;
+      height: calc(100% - 1em);
+      width: var(--bt-indentation-width-hover);
+      background-color: var(--bt-connected-indent-line-color);
+    }
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line.HyperMD-task-line::after {
+      max-height: calc(100% - 1.2em);
+    }
+
+    /* in-between lines */
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-1:not(:has(~ .HyperMD-list-line-1 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-2:hover, ~ .HyperMD-list-line-2 ~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4, .HyperMD-list-line-3):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-3:hover, ~ .HyperMD-list-line-3 ~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-4:hover, ~ .HyperMD-list-line-4 ~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-5:hover, ~ .HyperMD-list-line-5 ~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-6:hover, ~ .HyperMD-list-line-6 ~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6):hover)::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)) ~ .HyperMD-list-line:has(~ .HyperMD-list-line-7:hover)::before {
+      content: "";
+      position: absolute;
+      left: var(--list-threading-offset);
+      top: 0;
+      height: 100%;
+      width: var(--bt-indentation-width-hover);
+      background-color: var(--bt-connected-indent-line-color);
+    }
+
+    /* elbows */
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-2:not(:has(~ .HyperMD-list-line-2 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4, .HyperMD-list-line-3):hover))::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-3:not(:has(~ .HyperMD-list-line-3 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5, .HyperMD-list-line-4):hover))::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-4:not(:has(~ .HyperMD-list-line-4 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6, .HyperMD-list-line-5):hover))::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-5:not(:has(~ .HyperMD-list-line-5 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-7, .HyperMD-list-line-6):hover))::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-6:not(:has(~ .HyperMD-list-line-6 ~ .HyperMD-list-line:hover)):is(:hover, :has(~ :is(.HyperMD-list-line-7):hover))::before,
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line-7:not(:has(~ .HyperMD-list-line-7 ~ .HyperMD-list-line:hover)):hover::before {
+      content: "";
+      position: absolute;
+      left: var(--list-threading-offset);
+      width: var(--list-indent);
+      top: 0;
+      height: calc(1.4 / 2 * var(--font-size-list) + var(--list-spacing-bt) * 0.075em * 1.5);
+      border-bottom-left-radius: var(--radius-m);
+      border-bottom: var(--bt-indentation-width-hover) solid var(--bt-connected-indent-line-color);
+      border-left: var(--bt-indentation-width-hover) solid var(--bt-connected-indent-line-color);
+    }
+    &.is-live-preview .cm-s-obsidian:not(.kanban) .HyperMD-list-line.HyperMD-task-line::before {
+      max-width: calc(var(--list-indent) - 0.35em);
+    }
+
+
+    &.markdown-preview-view:not(.kanban) li {
+      position: relative;
+    }
+
+    /* In-between items */
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li:has(~ li:hover)::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) :is(ul, ol):has(~ *:hover) > li::before {
+      content: "";
+      position: absolute;
+      background-color: var(--bt-connected-indent-line-color);
+      width: var(--bt-indentation-width-hover);
+      top: calc(var(--list-spacing-bt) * 0.075em - var(--font-size-list) * 0.6);
+      left: calc(-1.5 * var(--list-indent));
+      bottom: calc(var(--list-spacing-bt) * 0.075em - var(--font-size-list) * 0.5);
+    }
+
+    /* Elbows items */
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li:hover::before {
+      content: "";
+      position: absolute;
+      background-color: transparent;
+      top: calc(var(--list-spacing-bt) * 0.075em - var(--font-size-list) * 0.6);
+      left: calc(-1.5 * var(--list-indent));
+      width: calc(1em + var(--size-4-4));
+      height: calc(var(--font-size-list) * 1.27);
+      border-bottom-left-radius: var(--radius-m);
+      border-bottom: var(--bt-indentation-width-hover) solid var(--bt-connected-indent-line-color);
+      border-left: var(--bt-indentation-width-hover) solid var(--bt-connected-indent-line-color);
+    }
+
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li:has( ~ li:hover)::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li:hover::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > ul:has(+ ol) > li::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > ol:has(+ ul) > li::before {
+      filter: hue-rotate(60deg);
+    }
+
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li:has( ~ li:hover)::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li:hover::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > ul:has(+ ol) > li::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > ol:has(+ ul) > li::before {
+      filter: hue-rotate(120deg);
+    }
+
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) >li:has( ~ li:hover)::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li:hover::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > ul:has(+ ol) > li::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > ol:has(+ ul) > li::before {
+      filter: hue-rotate(180deg);
+    }
+
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) >li:has( ~ li:hover)::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li:hover::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > ul:has(+ ol) > li::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > ol:has(+ ul) > li::before {
+      filter: hue-rotate(240deg);
+    }
+
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li:has( ~ li:hover)::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li:hover::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > ul:has(+ ol) > li::before,
+    &.markdown-preview-view:not(.kanban) *:not([data-callout="kanban"]) > div > :is(ul, ol) li:hover > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > :is(ul, ol) > li > ol:has(+ ul) > li::before {
+      filter: hue-rotate(300deg);
     }
   }
 }
