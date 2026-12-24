@@ -1,6 +1,6 @@
 # Research Bridge · 科研工作台
 
-[English](README.md) · **[下载 1.1.2 完整包](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.1.2/Research-Bridge-1.1.2.zip)** · [版本说明与校验文件](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.1.2)
+[English](README.md) · **[下载 1.1.3 完整包](https://github.com/BIT-Penry/Research-Bridge/releases/download/1.1.3/Research-Bridge-1.1.3.zip)** · [版本说明与校验文件](https://github.com/BIT-Penry/Research-Bridge/releases/tag/1.1.3)
 
 读论文时想到一个值得验证的细节，可以直接在笔记里写下待办。下次打开科研工作台，点任务就能回到当时的笔记，接着设计实验。论文、批注、实验记录和任务都保存在自己的 Obsidian 仓库里。
 
@@ -10,7 +10,7 @@
 
 ## 第一次打开
 
-1. 安装 [Obsidian 桌面版](https://obsidian.md/download) 1.15.0 或更高版本。下载上方的 **Research-Bridge-1.1.2.zip**。GitHub 自动生成的 Source code 包不含插件运行文件。
+1. 安装 [Obsidian 桌面版](https://obsidian.md/download) 1.15.0 或更高版本。下载上方的 **Research-Bridge-1.1.3.zip**。GitHub 自动生成的 Source code 包不含插件运行文件。
 2. 解压到新目录。在 Obsidian 选择「打开文件夹作为仓库」，选中 **Research Bridge** 文件夹。这一层应有 `科研工作台.md`、`附件` 和隐藏的 `.obsidian` 文件夹。
 3. 先了解[工作台脚本](template/科研工作台.md)和[随包提供的 20 个社区插件和 1 个本地插件](THIRD-PARTY.md)，确认信任后再启用第三方插件。打开「科研工作台」并切到阅读视图。如果只看到代码，请确认 Dataview 和它的 **Enable JavaScript Queries** 均已开启。
 
@@ -20,7 +20,7 @@ Research Bridge Day and Night 按本地时间在 07:00 切换至 Flexoki 暖白�
 
 笔记采用纯色背景，页宽上限为 75rem。工作台保留淡点阵。文件树中的长标题以省略号收尾，文件夹只保留展开箭头。中文优先使用宋体-简（Songti SC），缺少时回退到 SimSun 等字体。标题加粗，普通正文保持常规字重。英文使用 Times New Roman，代码使用 Maple Mono。安装包不含字体。
 
-在阅读模式和实时预览中，将鼠标移到嵌套列表的子项上，Blue Topaz 的彩色连线会标出它到上级的路径。移开鼠标，连线就会消失。有序列表按层级显示为 `1.`、`a.`、`i.`，无序列表依次使用实心圆、空心圆和小方块。按常规 Markdown 语法输入数字即可。要恢复原样，在「设置 → 外观 → CSS 代码片段」关闭 `research-lists`。
+在阅读模式和实时预览中，将鼠标移到嵌套列表的子项上，Blue Topaz 的彩色连线会标出它到上级的路径。移开鼠标，连线就会消失。有序列表按层级显示为 `1.`、`a.`、`i.`，无序列表依次使用实心圆、空心圆和小方块。Paper Bridge 的 PDF 批注弹窗、右侧批注栏和批注中心也使用相同的分级符号和悬停连线。按常规 Markdown 语法输入数字即可。要恢复原样，在「设置 → 外观 → CSS 代码片段」关闭 `research-lists`。
 
 ![同一篇实验记录在 Flexoki 暖白和 Nord 蓝灰配色中的标题、正文和表格对照](docs/images/reading.png)
 

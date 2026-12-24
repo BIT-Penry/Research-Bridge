@@ -19,7 +19,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   .workspace-leaf-content[data-type="markdown"] :is(
     .markdown-reading-view > .markdown-preview-view,
     .view-content > .markdown-source-view.mod-cm6.is-live-preview
-  ):not(.research-haven, .research-komorebi, .dashboard-layout):not(:has(.pb-center, .block-language-paper-annotation-center)) {
+  ):not(.research-haven, .research-komorebi, .dashboard-layout):not(:has(.pb-center, .block-language-paper-annotation-center)),
+  .pb-ann-popover .pb-ann-text > .markdown-rendered,
+  .annotator-sidebar .annotator-card-comment,
+  .pb-center .pb-ann-text {
     --rb-list-ink: var(--ax1, var(--text-accent));
 
     /* Use the installed Blue Topaz list measurements without changing
@@ -31,6 +34,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     --bt-connected-indent-line-color: #FFA8A8;
     body.theme-dark & { --bt-connected-indent-line-color: #926a6a; }
 
+    &.markdown-rendered:not(.markdown-preview-view),
     & .markdown-preview-sizer > :is(.el-ol, .el-ul),
     & > .cm-editor > .cm-scroller .cm-sizer > .cm-contentContainer > .cm-content > .HyperMD-list-line {
       --list-marker-color: var(--rb-list-ink);
@@ -41,6 +45,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     /* Reading view. Count structural depth across both ol and ul. */
+    &.markdown-rendered:not(.markdown-preview-view),
     & .markdown-preview-sizer > :is(.el-ol, .el-ul) {
       & > :is(ol, ul) > li { margin-inline-start: 1.75em; }
       & ol > li::marker { font-weight: 600; }
@@ -70,6 +75,48 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       & li li li > :is(ol, ul) {
         --list-numbered-style: decimal;
       }
+    }
+
+    /* Paper Bridge renders fragments without the reading view's .el-ul/.el-ol.
+       Keep the guide inside the card's clipped left edge. */
+    &.markdown-rendered:not(.markdown-preview-view) {
+      --list-indent: 2em;
+      & :is(ul, ol) { padding-inline-start: 0; }
+      /* The sidebar can use native markers instead of .list-bullet spans. */
+      & :is(ol, ul:not(.has-list-bullet)) > li::marker { color: var(--rb-list-ink); }
+      & ul:not(.has-list-bullet) > li:not(.task-list-item) { list-style-type: disc; }
+      & li ul:not(.has-list-bullet) > li:not(.task-list-item) { list-style-type: circle; }
+      & li li ul:not(.has-list-bullet) > li:not(.task-list-item) { list-style-type: square; }
+
+      & li li > :is(ul, ol) { --pb-guide-hue: 60deg; }
+      & li li li > :is(ul, ol) { --pb-guide-hue: 120deg; }
+      & li li li li > :is(ul, ol) { --pb-guide-hue: 180deg; }
+      & li li li li li > :is(ul, ol) { --pb-guide-hue: 240deg; }
+      & li li li li li li > :is(ul, ol) { --pb-guide-hue: 300deg; }
+      & li > :is(ul, ol) {
+        --pb-guide-hue: 0deg;
+        --pb-guide-end: 1.15em;
+        &:has(~ :is(ul, ol) li:hover) > li::before,
+        & > li:is(:hover, :has(~ li:hover))::before {
+          content: "";
+          position: absolute;
+          pointer-events: none;
+          box-sizing: border-box;
+          inset-inline-start: calc(-1.5 * var(--list-indent));
+          top: -.525em;
+          bottom: -.425em;
+          border-inline-start: var(--bt-indentation-width-hover) solid var(--bt-connected-indent-line-color);
+          filter: hue-rotate(var(--pb-guide-hue));
+        }
+        & > li:hover::before {
+          bottom: auto;
+          height: calc(.525em + var(--list-spacing) + .5lh + var(--bt-indentation-width-hover) / 2);
+          width: calc(1.5 * var(--list-indent) - var(--pb-guide-end));
+          border-bottom: var(--bt-indentation-width-hover) solid var(--bt-connected-indent-line-color);
+          border-end-start-radius: 7px;
+        }
+      }
+      & li > ol { --pb-guide-end: 1.65em; }
     }
 
     /* Live Preview. Keep the numeric token in flow for the caret, selection
